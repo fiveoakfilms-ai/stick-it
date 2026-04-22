@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stick It!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+:root {
+  --paper: #f2ead7;
+  --paper-deep: #ebe1c8;
+  --paper-soft: #f7f1e1;
+  --ink: #2a251e;
+  --ink-soft: #5a4f40;
+  --ink-ghost: #998b72;
+  --rule: #d9cdb0;
+  --accent-amber: #c9873a;
+  --accent-sage: #7a8766;
+  --accent-rust: #b05a3a;
+  --accent-lavender: #8a7aa6;
+  --sticky-yellow: #f4d96b;
+  --sticky-pink: #f2b3a8;
+  --sticky-blue: #aecbd6;
+  --sticky-mint: #c2d6b5;
+  --shadow-soft: 0 1px 2px rgba(42,37,30,0.06), 0 4px 14px rgba(42,37,30,0.08);
+  --shadow-card-hover: 0 2px 4px rgba(42,37,30,0.08), 0 10px 24px rgba(42,37,30,0.10);
+  --shadow-sticky: 0 1px 0 rgba(42,37,30,0.04), 0 8px 20px rgba(42,37,30,0.16), 0 24px 40px rgba(42,37,30,0.08);
+  --shadow-tape: 0 1px 3px rgba(42,37,30,0.12);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: 'Work Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* ── Paper grain ── */
+.paper-bg {
+  position: fixed; inset: 0;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(201,135,58,0.05), transparent 60%),
+    radial-gradient(ellipse at 85% 90%, rgba(122,135,102,0.05), transparent 55%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.14  0 0 0 0 0.11  0 0 0 0.055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: auto, auto, 220px 220px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── App shell ── */
+.app {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 28px 2px 18px;
+}
+
+.wordmark {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wordmark .dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent-rust);
+  transform: translateY(-6px);
+}
+
+.date-chip {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 2px;
+}
+.tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  padding: 14px 18px 12px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+.tab:hover { color: var(--ink-soft); }
+.tab[data-active="true"] { color: var(--ink); }
+.tab[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px; bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+.tab .count {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-ghost);
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+.tab[data-active="true"] .count { color: var(--ink-soft); }
+
+/* ── Pane ── */
+.pane {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 28px 2px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.pane::-webkit-scrollbar { width: 8px; }
+.pane::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 4px; }
+.pane::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Footer ── */
+.footer {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.10em;
+  color: var(--ink-ghost);
+  padding: 10px 2px 14px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+}
+
+/* ════════════════════════════════════════
+   TODAY — sticky note
+   ════════════════════════════════════════ */
+.sticky-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+.sticky {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.15), transparent 40%),
+    radial-gradient(ellipse at top left, rgba(255,255,255,0.25), transparent 70%);
+  padding: 32px 30px 36px;
+  box-shadow: var(--shadow-sticky);
+  transform: rotate(-1.2deg);
+  min-height: 420px;
+}
+.sticky::before {
+  content: "";
+  position: absolute;
+  top: -14px; left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 84px; height: 22px;
+  background: rgba(255,255,255,0.55);
+  box-shadow: var(--shadow-tape);
+  border-left: 1px dashed rgba(42,37,30,0.08);
+  border-right: 1px dashed rgba(42,37,30,0.08);
+}
+.sticky::after {
+  content: "";
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, transparent 50%, rgba(42,37,30,0.08) 50%);
+}
+
+.sticky h2 {
+  margin: 0 0 18px;
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.sticky h2 .meta {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.sticky-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sticky-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 6px 0;
+  cursor: pointer;
+  border-bottom: 1px dashed rgba(42,37,30,0.12);
+  position: relative;
+}
+.sticky-item:last-child { border-bottom: none; }
+
+.sticky-item .s-check {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  margin-top: 4px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.sticky-item:hover .s-check { background: rgba(42,37,30,0.08); }
+.sticky-item[data-done="true"] .s-check { background: var(--ink); }
+.sticky-item .s-check svg { opacity: 0; transition: opacity 0.15s ease; }
+.sticky-item[data-done="true"] .s-check svg { opacity: 1; }
+
+.sticky-item .s-label {
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--ink);
+  flex: 1;
+  position: relative;
+  padding-right: 28px;
+  word-break: break-word;
+}
+.sticky-item[data-done="true"] .s-label { color: var(--ink-soft); }
+.sticky-item[data-done="true"] .s-label::after {
+  content: "";
+  position: absolute;
+  left: -4px; right: 18px;
+  top: 52%;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left;
+  transform: rotate(-0.8deg) scaleX(1);
+  animation: strike 0.25s ease-out;
+}
+@keyframes strike {
+  from { transform: rotate(-0.8deg) scaleX(0); }
+  to   { transform: rotate(-0.8deg) scaleX(1); }
+}
+
+.sticky-item .s-remove {
+  position: absolute;
+  right: 0; top: 6px;
+  opacity: 0;
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-family: inherit;
+  transition: opacity 0.15s ease;
+}
+.sticky-item:hover .s-remove { opacity: 0.45; }
+.sticky-item .s-remove:hover { opacity: 1 !important; color: var(--accent-rust); }
+
+.sticky-add {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0 4px;
+  margin-top: 6px;
+}
+.sticky-add .s-plus {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1;
+  margin-top: 0;
+}
+.sticky-add input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  color: var(--ink);
+  padding: 0;
+}
+.sticky-add input::placeholder { color: var(--ink-ghost); font-style: italic; }
+
+.sticky-foot {
+  margin-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.sticky-foot .stat {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.sticky-foot .stat b {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-right: 3px;
+}
+.sticky-foot .all-clear {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-sage);
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+
+.sticky-empty {
+  text-align: center;
+  padding: 32px 20px 16px;
+  color: var(--ink-ghost);
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+}
+
+/* ════════════════════════════════════════
+   PROJECTS
+   ════════════════════════════════════════ */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.project-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--paper-soft);
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--ink-ghost);
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  width: 100%;
+  text-align: left;
+}
+.project-add-btn:hover { color: var(--ink-soft); border-color: var(--ink-soft); background: var(--paper-deep); }
+.project-add-btn .pa-plus {
+  width: 18px; height: 18px;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; line-height: 1;
+  flex-shrink: 0;
+}
+
+.project-card {
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+.project-card:hover { box-shadow: var(--shadow-card-hover); }
+
+.project-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+.project-swatch {
+  width: 10px; height: 40px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.project-info { min-width: 0; }
+.project-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin: 0 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.project-sub {
+  font-size: 12px;
+  color: var(--ink-ghost);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.project-sub .dot-sep { margin: 0 6px; opacity: 0.5; }
+
+.project-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.project-progress .prog-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+}
+.prog-bar {
+  width: 80px; height: 3px;
+  background: var(--paper-deep);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.project-chev {
+  color: var(--ink-ghost);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.project-card[data-open="true"] .project-chev {
+  transform: rotate(90deg);
+  color: var(--ink);
+}
+
+.project-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.project-card[data-open="true"] .project-body { max-height: 800px; }
+
+.project-steps {
+  border-top: 1px dashed var(--rule);
+  padding: 16px 20px 20px 46px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+.step:last-child { border-bottom: none; }
+
+.step-check {
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.step[data-done="true"] .step-check { background: var(--ink); border-color: var(--ink); }
+.step-check svg { opacity: 0; color: var(--paper); }
+.step[data-done="true"] .step-check svg { opacity: 1; }
+
+.step-label {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.step[data-done="true"] .step-label {
+  color: var(--ink-ghost);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.step-due {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-ghost);
+  padding: 3px 8px;
+  background: var(--paper-deep);
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.step-due[data-urgency="soon"] { color: var(--accent-amber); background: rgba(201,135,58,0.10); }
+.step-due[data-urgency="over"] { color: var(--accent-rust);  background: rgba(176,90,58,0.10); }
+
+.step-adder {
+  margin-top: 12px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.step-adder .sa-plus {
+  width: 16px; height: 16px;
+  border: 1.5px dashed var(--ink-ghost);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-ghost);
+  font-size: 12px; line-height: 1;
+  flex-shrink: 0;
+}
+.step-adder input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--rule);
+  outline: none;
+  padding: 6px 0;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  transition: border-color 0.15s ease;
+}
+.step-adder input:focus { border-bottom: 1px solid var(--ink-soft); }
+.step-adder input::placeholder { color: var(--ink-ghost); }
+
+/* New project inline form */
+.new-project-form {
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.npf-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+.npf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.npf-field.npf-narrow { flex: 0 0 120px; }
+.npf-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+}
+.npf-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--rule);
+  outline: none;
+  padding: 6px 0;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+.npf-input:focus { border-bottom-color: var(--ink-soft); }
+.npf-input::placeholder { color: var(--ink-ghost); }
+.npf-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.npf-btn {
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.npf-btn:hover { background: var(--paper-deep); color: var(--ink); border-color: var(--ink-soft); }
+.npf-btn.npf-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.npf-btn.npf-primary:hover { background: var(--ink-soft); }
+.npf-swatches { display: flex; gap: 6px; margin-top: 2px; }
+.npf-swatch {
+  width: 22px; height: 22px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+.npf-swatch[data-active="true"] { border-color: var(--ink); }
+
+.projects-empty {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--ink-ghost);
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+}
+
+/* ════════════════════════════════════════
+   INBOX
+   ════════════════════════════════════════ */
+.inbox-wrap { position: relative; }
+
+.inbox-capture {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding-bottom: 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+  z-index: 2;
+  /* Paper grain continues behind sticky header */
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(201,135,58,0.05), transparent 60%),
+    radial-gradient(ellipse at 85% 90%, rgba(122,135,102,0.05), transparent 55%);
+}
+.inbox-prompt {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.inbox-caret {
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: var(--accent-rust);
+  border-radius: 50%;
+  animation: blink 1.4s ease-in-out infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.inbox-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 6px 0 8px;
+  border-bottom: 2px solid var(--ink);
+  letter-spacing: -0.01em;
+}
+.inbox-input::placeholder { color: var(--ink-ghost); font-weight: 400; }
+
+.inbox-hint {
+  margin-top: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-ghost);
+  letter-spacing: 0.08em;
+  display: flex;
+  justify-content: space-between;
+}
+.inbox-hint kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin: 0 2px;
+  color: var(--ink-soft);
+}
+
+.inbox-flash {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: var(--accent-sage);
+  color: var(--paper);
+  padding: 10px 14px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  transform: translateY(-120%);
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.inbox-flash[data-show="true"] {
+  transform: translateY(-50%);
+  opacity: 1;
+}
+
+.inbox-list { padding-top: 14px; }
+
+.inbox-group-header {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  padding: 14px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.inbox-group-header .gh-line {
+  flex: 1; height: 1px;
+  background: var(--rule);
+}
+
+.inbox-entry {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  gap: 14px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--rule);
+  position: relative;
+  animation: fadeIn 0.3s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.inbox-entry[data-leaving="true"] {
+  opacity: 0;
+  transform: translateX(12px);
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+.inbox-entry .ie-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-ghost);
+  letter-spacing: 0.03em;
+  padding-top: 2px;
+}
+.inbox-entry .ie-body {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+.inbox-entry .ie-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.ie-tag[data-kind="task"] { color: var(--accent-amber); }
+.ie-tag[data-kind="idea"] { color: var(--accent-sage); }
+.ie-tag[data-kind="note"] { color: var(--ink-ghost); }
+
+.inbox-actions {
+  grid-column: 2 / 4;
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+  max-height: 0;
+  overflow: hidden;
+}
+.inbox-entry:hover .inbox-actions,
+.inbox-entry:focus-within .inbox-actions {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  max-height: 40px;
+}
+
+.ia-btn {
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  padding: 4px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.12s ease;
+  white-space: nowrap;
+}
+.ia-btn:hover { background: var(--paper-deep); color: var(--ink); border-color: var(--ink-soft); }
+.ia-btn[data-kind="today"]:hover   { color: var(--accent-amber);    border-color: var(--accent-amber);    background: rgba(201,135,58,0.08); }
+.ia-btn[data-kind="project"]:hover { color: var(--accent-lavender); border-color: var(--accent-lavender); background: rgba(138,122,166,0.08); }
+.ia-btn[data-kind="discard"]:hover { color: var(--accent-rust);     border-color: var(--accent-rust);     background: rgba(176,90,58,0.06); }
+.ia-spacer { flex: 1; }
+
+.inbox-empty {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--ink-ghost);
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+}
+</style>
+</head>
+<body>
+<div class="paper-bg"></div>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+/* ══════════════════════════════════════════════════════
+   localStorage hook — persists any state key
+   ══════════════════════════════════════════════════════ */
+function useLocalStorage(key, init) {
+  const [val, setVal] = useState(() => {
+    try {
+      const stored = localStorage.getItem(key);
+      if (stored !== null) return JSON.parse(stored);
+    } catch {}
+    return typeof init === 'function' ? init() : init;
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }, [key, val]);
+
+  return [val, setVal];
+}
+
+/* ══════════════════════════════════════════════════════
+   Seed data (used only on first load, then localStorage takes over)
+   ══════════════════════════════════════════════════════ */
+const PROJECT_PALETTE = ["#c9873a", "#b05a3a", "#7a8766", "#8a7aa6", "#a66f8a", "#5e7c8a"];
+
+const PROJECT_SEED = [
+  {
+    id: "p1",
+    client: "Mia & Jonas",
+    kind: "Wedding",
+    date: "Jun 14",
+    color: "#c9873a",
+    steps: [
+      { id: "s1", text: "Sign venue contract",           due: "Apr 24", done: true,  urgency: null },
+      { id: "s2", text: "Finalize guest list (120)",     due: "Apr 28", done: true,  urgency: null },
+      { id: "s3", text: "Floral proposal from Wren & Thistle", due: "Apr 30", done: false, urgency: "soon" },
+      { id: "s4", text: "Menu tasting",                 due: "May 8",  done: false, urgency: null },
+      { id: "s5", text: "Send save-the-dates",           due: "May 15", done: false, urgency: null },
+      { id: "s6", text: "Confirm band setlist",          due: "Jun 1",  done: false, urgency: null },
+    ],
+  },
+  {
+    id: "p2",
+    client: "Dahlia & Reed",
+    kind: "Wedding",
+    date: "Aug 22",
+    color: "#b05a3a",
+    steps: [
+      { id: "s1", text: "Initial consult recap",    due: "Apr 18", done: true,  urgency: null },
+      { id: "s2", text: "Mood board approved",      due: "Apr 25", done: true,  urgency: null },
+      { id: "s3", text: "Book officiant",           due: "May 2",  done: false, urgency: null },
+      { id: "s4", text: "Photography shortlist",    due: "May 10", done: false, urgency: null },
+      { id: "s5", text: "Dress fitting #1",         due: "May 20", done: false, urgency: null },
+    ],
+  },
+  {
+    id: "p3",
+    client: "Hale Atelier",
+    kind: "Brand launch",
+    date: "May 30",
+    color: "#7a8766",
+    steps: [
+      { id: "s1", text: "Copy review round 2",     due: "Apr 22", done: false, urgency: "over" },
+      { id: "s2", text: "Invite list to printer",  due: "Apr 26", done: false, urgency: "soon" },
+      { id: "s3", text: "Catering deposit",         due: "May 1",  done: false, urgency: null },
+      { id: "s4", text: "Run-of-show draft",        due: "May 12", done: false, urgency: null },
+    ],
+  },
+  {
+    id: "p4",
+    client: "Ren & Osei",
+    kind: "Anniversary dinner",
+    date: "Sep 3",
+    color: "#8a7aa6",
+    steps: [
+      { id: "s1", text: "Confirm private room at Laurel", due: "May 4",  done: false, urgency: null },
+      { id: "s2", text: "Custom menu cards",             due: "Aug 1",  done: false, urgency: null },
+    ],
+  },
+];
+
+/* ══════════════════════════════════════════════════════
+   Utilities
+   ══════════════════════════════════════════════════════ */
+function classifyInbox(text) {
+  const t = text.toLowerCase();
+  if (/\b(idea|maybe|what if|try|concept)\b/.test(t)) return "idea";
+  if (/\b(call|email|send|book|buy|pick up|schedule|follow up|ask|confirm|reply)\b/.test(t) || /\?$/.test(t.trim())) return "task";
+  return "note";
+}
+
+function formatTime(iso) {
+  const d = new Date(iso);
+  return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
+}
+
+function groupLabel(iso) {
+  const d = new Date(iso);
+  const todayMid = new Date(); todayMid.setHours(0,0,0,0);
+  const msgMid = new Date(d); msgMid.setHours(0,0,0,0);
+  const diff = Math.round((todayMid - msgMid) / 86400000);
+  if (diff === 0) return "Today";
+  if (diff === 1) return "Yesterday";
+  if (diff < 7) return d.toLocaleDateString([], { weekday: 'long' });
+  return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+/* ══════════════════════════════════════════════════════
+   TODAY — sticky note
+   ══════════════════════════════════════════════════════ */
+const STICKY_BG = {
+  yellow: "var(--sticky-yellow)",
+  pink:   "var(--sticky-pink)",
+  blue:   "var(--sticky-blue)",
+  mint:   "var(--sticky-mint)",
+};
+
+function Today({ items, setItems }) {
+  const [text, setText] = useState("");
+  const inputRef = useRef(null);
+
+  const add = (e) => {
+    e.preventDefault();
+    const t = text.trim();
+    if (!t) return;
+    setItems(prev => [...prev, { id: uid(), text: t, done: false }]);
+    setText("");
+  };
+
+  const toggle = (id) => setItems(prev => prev.map(i => i.id === id ? { ...i, done: !i.done } : i));
+  const remove = (id) => setItems(prev => prev.filter(i => i.id !== id));
+
+  const done  = items.filter(i => i.done).length;
+  const total = items.length;
+  const allClear = total > 0 && done === total;
+
+  const today = new Date();
+  const dayStr  = today.toLocaleDateString([], { weekday: 'long' });
+  const dateStr = today.toLocaleDateString([], { month: 'short', day: 'numeric' }).toUpperCase();
+
+  return (
+    <div className="sticky-wrap">
+      <div className="sticky" style={{ background: STICKY_BG.yellow }}>
+        <h2>
+          <span>Today</span>
+          <span className="meta">{dayStr} · {dateStr}</span>
+        </h2>
+
+        <div className="sticky-list">
+          {items.length === 0 && (
+            <div className="sticky-empty">nothing on the list yet.</div>
+          )}
+
+          {items.map(item => (
+            <div
+              key={item.id}
+              className="sticky-item"
+              data-done={item.done}
+              onClick={() => toggle(item.id)}
+            >
+              <div className="s-check">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M2 6.5L5 9L10 3" stroke={STICKY_BG.yellow.startsWith("var") ? "#f4d96b" : "#f4d96b"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className="s-label">{item.text}</div>
+              <button
+                className="s-remove"
+                onClick={e => { e.stopPropagation(); remove(item.id); }}
+                aria-label="Remove"
+              >×</button>
+            </div>
+          ))}
+
+          <form className="sticky-add" onSubmit={add}>
+            <div className="s-plus">+</div>
+            <input
+              ref={inputRef}
+              value={text}
+              onChange={e => setText(e.target.value)}
+              placeholder="add something for today…"
+            />
+          </form>
+        </div>
+
+        <div className="sticky-foot">
+          <div className="stat">
+            <b>{done}</b> of <b>{total}</b> done
+          </div>
+          <div className="all-clear" style={{ opacity: allClear ? 1 : 0 }}>
+            ✓ all clear
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════════
+   STEP ADDER — tiny form inside a project
+   ══════════════════════════════════════════════════════ */
+function StepAdder({ onAdd }) {
+  const [v, setV] = useState("");
+  return (
+    <form className="step-adder" onSubmit={e => { e.preventDefault(); if (v.trim()) { onAdd(v.trim()); setV(""); } }}>
+      <div className="sa-plus">+</div>
+      <input
+        value={v}
+        onChange={e => setV(e.target.value)}
+        placeholder="add a step…"
+      />
+    </form>
+  );
+}
+
+/* ══════════════════════════════════════════════════════
+   NEW PROJECT FORM
+   ══════════════════════════════════════════════════════ */
+function NewProjectForm({ onSave, onCancel, nextColor }) {
+  const [client, setClient] = useState("");
+  const [kind,   setKind]   = useState("");
+  const [date,   setDate]   = useState("");
+  const [color,  setColor]  = useState(nextColor);
+  const clientRef = useRef(null);
+
+  useEffect(() => { clientRef.current?.focus(); }, []);
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (!client.trim()) return;
+    onSave({
+      id:     uid(),
+      client: client.trim().slice(0, 60),
+      kind:   kind.trim() || "Project",
+      date:   date.trim() || "—",
+      color,
+      steps:  [],
+    });
+  };
+
+  return (
+    <form className="new-project-form" onSubmit={submit}>
+      <div className="npf-row">
+        <div className="npf-field">
+          <div className="npf-label">Client / project name</div>
+          <input
+            ref={clientRef}
+            className="npf-input"
+            value={client}
+            onChange={e => setClient(e.target.value)}
+            placeholder="e.g. Mia & Jonas"
+          />
+        </div>
+        <div className="npf-field npf-narrow">
+          <div className="npf-label">Type</div>
+          <input
+            className="npf-input"
+            value={kind}
+            onChange={e => setKind(e.target.value)}
+            placeholder="Wedding"
+          />
+        </div>
+      </div>
+      <div className="npf-row">
+        <div className="npf-field npf-narrow">
+          <div className="npf-label">Due date</div>
+          <input
+            className="npf-input"
+            value={date}
+            onChange={e => setDate(e.target.value)}
+            placeholder="Jun 14"
+          />
+        </div>
+        <div className="npf-field">
+          <div className="npf-label">Color</div>
+          <div className="npf-swatches">
+            {PROJECT_PALETTE.map(c => (
+              <div
+                key={c}
+                className="npf-swatch"
+                data-active={color === c}
+                style={{ background: c }}
+                onClick={() => setColor(c)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="npf-actions">
+        <button type="button" className="npf-btn" onClick={onCancel}>Cancel</button>
+        <button type="submit" className="npf-btn npf-primary">Add project</button>
+      </div>
+    </form>
+  );
+}
+
+/* ══════════════════════════════════════════════════════
+   PROJECTS
+   ══════════════════════════════════════════════════════ */
+function Projects({ projects, setProjects }) {
+  const [openId,   setOpenId]   = useState(() => projects[0]?.id || null);
+  const [adding,   setAdding]   = useState(false);
+
+  const toggleCard = (id) => setOpenId(prev => prev === id ? null : id);
+
+  const toggleStep = (pid, sid) => {
+    setProjects(prev => prev.map(p =>
+      p.id === pid
+        ? { ...p, steps: p.steps.map(s => s.id === sid ? { ...s, done: !s.done } : s) }
+        : p
+    ));
+  };
+
+  const addStep = (pid, text) => {
+    setProjects(prev => prev.map(p =>
+      p.id === pid
+        ? { ...p, steps: [...p.steps, { id: uid(), text, due: "—", done: false, urgency: null }] }
+        : p
+    ));
+  };
+
+  const addProject = (proj) => {
+    setProjects(prev => [...prev, proj]);
+    setOpenId(proj.id);
+    setAdding(false);
+  };
+
+  const nextColor = PROJECT_PALETTE[projects.length % PROJECT_PALETTE.length];
+
+  return (
+    <div className="projects-list">
+      {projects.length === 0 && !adding && (
+        <div className="projects-empty">no active projects — add one below.</div>
+      )}
+
+      {projects.map(p => {
+        const doneCount  = p.steps.filter(s => s.done).length;
+        const totalCount = p.steps.length;
+        const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+        const isOpen = openId === p.id;
+
+        return (
+          <div key={p.id} className="project-card" data-open={isOpen}>
+            <div className="project-head" onClick={() => toggleCard(p.id)}>
+              <div className="project-swatch" style={{ background: p.color }} />
+              <div className="project-info">
+                <div className="project-title">{p.client}</div>
+                <div className="project-sub">
+                  {p.kind}
+                  <span className="dot-sep">·</span>
+                  {p.date}
+                  <span className="dot-sep">·</span>
+                  {totalCount} step{totalCount !== 1 ? 's' : ''}
+                </div>
+              </div>
+              <div className="project-progress">
+                <div className="prog-num">{doneCount}/{totalCount}</div>
+                <div className="prog-bar">
+                  <div className="prog-fill" style={{ width: pct + "%", background: p.color }} />
+                </div>
+              </div>
+              <div className="project-chev">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M4 2L8 6L4 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div className="project-body">
+              <div className="project-steps">
+                {p.steps.length === 0 && (
+                  <div style={{ fontFamily: "'Caveat', cursive", fontSize: 18, color: "var(--ink-ghost)", paddingBottom: 12 }}>
+                    no steps yet — add your first one below.
+                  </div>
+                )}
+                {p.steps.map(s => (
+                  <div key={s.id} className="step" data-done={s.done}>
+                    <div className="step-check" onClick={() => toggleStep(p.id, s.id)}>
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                        <path d="M2 5.5L4 7.5L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                    <div className="step-label">{s.text}</div>
+                    <div
+                      className="step-due"
+                      data-urgency={s.done ? null : (s.urgency || null)}
+                    >
+                      {s.due}
+                    </div>
+                  </div>
+                ))}
+                <StepAdder onAdd={(text) => addStep(p.id, text)} />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+
+      {adding ? (
+        <NewProjectForm
+          nextColor={nextColor}
+          onSave={addProject}
+          onCancel={() => setAdding(false)}
+        />
+      ) : (
+        <button className="project-add-btn" onClick={() => setAdding(true)}>
+          <span className="pa-plus">+</span>
+          New project
+        </button>
+      )}
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════════
+   INBOX
+   ══════════════════════════════════════════════════════ */
+function Inbox({ entries, setEntries, onFileToday, onFileProject }) {
+  const [text,    setText]    = useState("");
+  const [flash,   setFlash]   = useState(null);
+  const [leaving, setLeaving] = useState({});
+  const inputRef = useRef(null);
+
+  useEffect(() => { inputRef.current?.focus(); }, []);
+
+  const submit = (e) => {
+    e.preventDefault();
+    const t = text.trim();
+    if (!t) return;
+    const entry = { id: uid(), text: t, kind: classifyInbox(t), ts: new Date().toISOString() };
+    setEntries(prev => [entry, ...prev]);
+    setText("");
+    setFlash(entry.kind);
+    setTimeout(() => setFlash(null), 1400);
+  };
+
+  const removeWithFade = (id) => {
+    setLeaving(l => ({ ...l, [id]: true }));
+    setTimeout(() => setEntries(prev => prev.filter(e => e.id !== id)), 250);
+  };
+
+  const moveToToday   = (entry) => { onFileToday(entry.text);   removeWithFade(entry.id); };
+  const moveToProject = (entry) => { onFileProject(entry.text); removeWithFade(entry.id); };
+  const discard       = (entry) => { removeWithFade(entry.id); };
+
+  const grouped = useMemo(() => {
+    const map = new Map();
+    entries.forEach(e => {
+      const key = groupLabel(e.ts);
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(e);
+    });
+    return Array.from(map.entries());
+  }, [entries]);
+
+  return (
+    <div className="inbox-wrap">
+      <form className="inbox-capture" onSubmit={submit}>
+        <div className="inbox-prompt">
+          <span className="inbox-caret" />
+          Capture
+        </div>
+        <input
+          ref={inputRef}
+          className="inbox-input"
+          value={text}
+          onChange={e => setText(e.target.value)}
+          placeholder="What's on your mind?"
+          autoComplete="off"
+        />
+        <div className="inbox-hint">
+          <span><kbd>↵</kbd> to log · auto-tagged as task · idea · note</span>
+          <span>{entries.length} in log</span>
+        </div>
+        <div className="inbox-flash" data-show={!!flash}>
+          <span>✓ logged as {flash || ''}</span>
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, opacity: 0.8 }}>
+            {new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase()}
+          </span>
+        </div>
+      </form>
+
+      <div className="inbox-list">
+        {entries.length === 0 ? (
+          <div className="inbox-empty">nothing here yet — just type and hit enter.</div>
+        ) : grouped.map(([label, group]) => (
+          <div key={label}>
+            <div className="inbox-group-header">
+              <span>{label}</span>
+              <span className="gh-line" />
+              <span>{group.length}</span>
+            </div>
+            {group.map(e => (
+              <div key={e.id} className="inbox-entry" data-leaving={!!leaving[e.id]}>
+                <div className="ie-time">{formatTime(e.ts)}</div>
+                <div className="ie-body">{e.text}</div>
+                <div className="ie-tag" data-kind={e.kind}>{e.kind}</div>
+                <div className="inbox-actions">
+                  <button className="ia-btn" data-kind="today"   onClick={() => moveToToday(e)}>
+                    → Today
+                  </button>
+                  <button className="ia-btn" data-kind="project" onClick={() => moveToProject(e)}>
+                    → Project
+                  </button>
+                  <div className="ia-spacer" />
+                  <button className="ia-btn" data-kind="discard" onClick={() => discard(e)}>
+                    Discard
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════════
+   APP
+   ══════════════════════════════════════════════════════ */
+function App() {
+  const [tab,      setTab]      = useLocalStorage('stickit-tab',      'inbox');
+  const [today,    setToday]    = useLocalStorage('stickit-today',    []);
+  const [projects, setProjects] = useLocalStorage('stickit-projects', PROJECT_SEED);
+  const [inbox,    setInbox]    = useLocalStorage('stickit-inbox',    []);
+
+  const persistTab = (t) => setTab(t);
+
+  const todayOpen   = today.filter(i => !i.done).length;
+  const projectsLen = projects.length;
+  const inboxCount  = inbox.length;
+  const openSteps   = projects.reduce((n, p) => n + p.steps.filter(s => !s.done).length, 0);
+
+  const dateStr = new Date().toLocaleDateString([], {
+    weekday: 'short', month: 'short', day: 'numeric'
+  }).toUpperCase();
+
+  const fileToday = useCallback((text) => {
+    setToday(prev => [...prev, { id: uid(), text, done: false }]);
+    setTab('today');
+  }, []);
+
+  const fileProject = useCallback((text) => {
+    const color = PROJECT_PALETTE[projects.length % PROJECT_PALETTE.length];
+    const np = {
+      id:     uid(),
+      client: text.length > 40 ? text.slice(0, 40) + "…" : text,
+      kind:   "New project",
+      date:   "—",
+      color,
+      steps:  [],
+    };
+    setProjects(prev => [...prev, np]);
+    setTab('projects');
+  }, [projects.length]);
+
+  return (
+    <div className="app">
+      {/* Top bar */}
+      <div className="topbar">
+        <div className="wordmark">stick it<span className="dot" /></div>
+        <div className="date-chip">{dateStr}</div>
+      </div>
+
+      {/* Tab bar */}
+      <div className="tabs">
+        <button className="tab" data-active={tab === 'inbox'}    onClick={() => persistTab('inbox')}>
+          Inbox<span className="count">{inboxCount}</span>
+        </button>
+        <button className="tab" data-active={tab === 'today'}    onClick={() => persistTab('today')}>
+          Today<span className="count">{todayOpen}</span>
+        </button>
+        <button className="tab" data-active={tab === 'projects'} onClick={() => persistTab('projects')}>
+          Projects<span className="count">{projectsLen}</span>
+        </button>
+      </div>
+
+      {/* Pane */}
+      <div className="pane">
+        {tab === 'inbox' && (
+          <Inbox
+            entries={inbox}
+            setEntries={setInbox}
+            onFileToday={fileToday}
+            onFileProject={fileProject}
+          />
+        )}
+        {tab === 'today' && (
+          <Today items={today} setItems={setToday} />
+        )}
+        {tab === 'projects' && (
+          <Projects projects={projects} setProjects={setProjects} />
+        )}
+      </div>
+
+      {/* Footer */}
+      <div className="footer">
+        <span>STICK IT · v1.0</span>
+        <span>{todayOpen + openSteps} OPEN · {inboxCount} CAPTURED</span>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
