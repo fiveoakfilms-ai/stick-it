@@ -7,11 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-
 <style>
 :root {
   --paper: #f2ead7;
@@ -34,7 +32,6 @@
   --shadow-sticky: 0 1px 0 rgba(42,37,30,0.04), 0 8px 20px rgba(42,37,30,0.16), 0 24px 40px rgba(42,37,30,0.08);
   --shadow-tape: 0 1px 3px rgba(42,37,30,0.12);
 }
-
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; height: 100%; }
 body {
@@ -55,14 +52,12 @@ body {
     radial-gradient(ellipse at 85% 90%, rgba(122,135,102,0.05), transparent 55%),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.14  0 0 0 0 0.11  0 0 0 0.055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   background-size: auto, auto, 220px 220px;
-  z-index: 0;
-  pointer-events: none;
+  z-index: 0; pointer-events: none;
 }
 
-/* ── App shell ── */
+/* ── Shell ── */
 .app {
-  position: relative;
-  z-index: 1;
+  position: relative; z-index: 1;
   height: 100vh;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
@@ -70,93 +65,59 @@ body {
   margin: 0 auto;
   padding: 0 28px;
 }
-
 .topbar {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  display: flex; align-items: baseline; justify-content: space-between;
   padding: 28px 2px 18px;
 }
-
 .wordmark {
-  font-family: 'Caveat', cursive;
-  font-weight: 700;
-  font-size: 32px;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  font-family: 'Caveat', cursive; font-weight: 700; font-size: 32px;
+  letter-spacing: -0.01em; color: var(--ink); line-height: 1;
+  display: flex; align-items: center; gap: 6px;
 }
 .wordmark .dot {
-  display: inline-block;
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--accent-rust);
-  transform: translateY(-6px);
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent-rust); transform: translateY(-6px);
 }
-
 .date-chip {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-ghost);
-  font-variant-numeric: tabular-nums;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-ghost); font-variant-numeric: tabular-nums;
 }
 
 /* ── Tabs ── */
 .tabs {
-  display: flex;
-  gap: 2px;
+  display: flex; gap: 2px;
   border-bottom: 1px solid var(--rule);
-  padding: 0 2px;
+  padding: 0 2px; overflow-x: auto;
+  scrollbar-width: none;
 }
+.tabs::-webkit-scrollbar { display: none; }
 .tab {
-  appearance: none;
-  background: transparent;
-  border: none;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-ghost);
-  padding: 14px 18px 12px;
-  cursor: pointer;
-  position: relative;
-  transition: color 0.15s ease;
+  appearance: none; background: transparent; border: none;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-ghost); padding: 14px 18px 12px;
+  cursor: pointer; position: relative; transition: color 0.15s ease;
+  white-space: nowrap; flex-shrink: 0;
 }
 .tab:hover { color: var(--ink-soft); }
 .tab[data-active="true"] { color: var(--ink); }
 .tab[data-active="true"]::after {
-  content: "";
-  position: absolute;
+  content: ""; position: absolute;
   left: 12px; right: 12px; bottom: -1px;
-  height: 2px;
-  background: var(--ink);
-  border-radius: 2px;
+  height: 2px; background: var(--ink); border-radius: 2px;
 }
 .tab .count {
-  display: inline-block;
-  margin-left: 6px;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--ink-ghost);
-  letter-spacing: 0;
-  text-transform: none;
-  font-variant-numeric: tabular-nums;
+  display: inline-block; margin-left: 6px;
+  font-size: 11px; font-weight: 500; color: var(--ink-ghost);
+  letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums;
 }
 .tab[data-active="true"] .count { color: var(--ink-soft); }
 
 /* ── Pane ── */
 .pane {
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow-y: auto; overflow-x: hidden;
   padding: 28px 2px 24px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule) transparent;
+  scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
 }
 .pane::-webkit-scrollbar { width: 8px; }
 .pane::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 4px; }
@@ -164,39 +125,28 @@ body {
 
 /* ── Footer ── */
 .footer {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.10em;
-  color: var(--ink-ghost);
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.10em; color: var(--ink-ghost);
   padding: 10px 2px 14px;
-  display: flex;
-  justify-content: space-between;
+  display: flex; justify-content: space-between;
   border-top: 1px solid var(--rule);
 }
 
 /* ════════════════════════════════════════
-   TODAY — sticky note
+   TODAY
    ════════════════════════════════════════ */
-.sticky-wrap {
-  display: flex;
-  justify-content: center;
-  padding-top: 8px;
-}
+.sticky-wrap { display: flex; justify-content: center; padding-top: 8px; }
 .sticky {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
+  position: relative; width: 100%; max-width: 440px;
   background-image:
     linear-gradient(180deg, rgba(255,255,255,0.15), transparent 40%),
     radial-gradient(ellipse at top left, rgba(255,255,255,0.25), transparent 70%);
   padding: 32px 30px 36px;
   box-shadow: var(--shadow-sticky);
-  transform: rotate(-1.2deg);
-  min-height: 420px;
+  transform: rotate(-1.2deg); min-height: 420px;
 }
 .sticky::before {
-  content: "";
-  position: absolute;
+  content: ""; position: absolute;
   top: -14px; left: 50%;
   transform: translateX(-50%) rotate(-2deg);
   width: 84px; height: 22px;
@@ -206,679 +156,471 @@ body {
   border-right: 1px dashed rgba(42,37,30,0.08);
 }
 .sticky::after {
-  content: "";
-  position: absolute;
-  bottom: 0; right: 0;
+  content: ""; position: absolute; bottom: 0; right: 0;
   width: 40px; height: 40px;
   background: linear-gradient(135deg, transparent 50%, rgba(42,37,30,0.08) 50%);
 }
-
 .sticky h2 {
   margin: 0 0 18px;
-  font-family: 'Caveat', cursive;
-  font-weight: 700;
-  font-size: 30px;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  font-family: 'Caveat', cursive; font-weight: 700; font-size: 30px;
+  color: var(--ink); letter-spacing: -0.01em;
+  display: flex; justify-content: space-between; align-items: baseline;
 }
 .sticky h2 .meta {
-  font-family: 'Work Sans', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--ink-soft);
+  font-family: 'Work Sans', sans-serif; font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: var(--ink-soft);
 }
-
-.sticky-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
+.sticky-list { display: flex; flex-direction: column; gap: 2px; }
 .sticky-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 6px 0;
-  cursor: pointer;
-  border-bottom: 1px dashed rgba(42,37,30,0.12);
-  position: relative;
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 6px 0; cursor: pointer;
+  border-bottom: 1px dashed rgba(42,37,30,0.12); position: relative;
 }
 .sticky-item:last-child { border-bottom: none; }
-
-.sticky-item .s-check {
-  flex-shrink: 0;
-  width: 22px; height: 22px;
-  margin-top: 4px;
-  border: 1.5px solid var(--ink);
-  border-radius: 3px;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.s-check {
+  flex-shrink: 0; width: 22px; height: 22px; margin-top: 4px;
+  border: 1.5px solid var(--ink); border-radius: 3px;
+  background: transparent; display: flex; align-items: center; justify-content: center;
   transition: all 0.15s ease;
 }
 .sticky-item:hover .s-check { background: rgba(42,37,30,0.08); }
 .sticky-item[data-done="true"] .s-check { background: var(--ink); }
-.sticky-item .s-check svg { opacity: 0; transition: opacity 0.15s ease; }
+.s-check svg { opacity: 0; transition: opacity 0.15s ease; }
 .sticky-item[data-done="true"] .s-check svg { opacity: 1; }
-
-.sticky-item .s-label {
-  font-family: 'Caveat', cursive;
-  font-size: 24px;
-  line-height: 1.25;
-  color: var(--ink);
-  flex: 1;
-  position: relative;
-  padding-right: 28px;
-  word-break: break-word;
+.s-label {
+  font-family: 'Caveat', cursive; font-size: 24px;
+  line-height: 1.25; color: var(--ink); flex: 1; position: relative; padding-right: 28px; word-break: break-word;
 }
 .sticky-item[data-done="true"] .s-label { color: var(--ink-soft); }
 .sticky-item[data-done="true"] .s-label::after {
-  content: "";
-  position: absolute;
-  left: -4px; right: 18px;
-  top: 52%;
-  height: 2px;
-  background: var(--ink);
-  transform-origin: left;
-  transform: rotate(-0.8deg) scaleX(1);
+  content: ""; position: absolute;
+  left: -4px; right: 18px; top: 52%; height: 2px; background: var(--ink);
+  transform-origin: left; transform: rotate(-0.8deg) scaleX(1);
   animation: strike 0.25s ease-out;
 }
-@keyframes strike {
-  from { transform: rotate(-0.8deg) scaleX(0); }
-  to   { transform: rotate(-0.8deg) scaleX(1); }
-}
-
-.sticky-item .s-remove {
-  position: absolute;
-  right: 0; top: 6px;
-  opacity: 0;
-  background: none;
-  border: none;
-  color: var(--ink-soft);
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 4px 6px;
-  font-family: inherit;
+@keyframes strike { from { transform: rotate(-0.8deg) scaleX(0); } to { transform: rotate(-0.8deg) scaleX(1); } }
+.s-remove {
+  position: absolute; right: 0; top: 6px; opacity: 0;
+  background: none; border: none; color: var(--ink-soft);
+  font-size: 18px; line-height: 1; cursor: pointer; padding: 4px 6px;
   transition: opacity 0.15s ease;
 }
 .sticky-item:hover .s-remove { opacity: 0.45; }
-.sticky-item .s-remove:hover { opacity: 1 !important; color: var(--accent-rust); }
-
+.s-remove:hover { opacity: 1 !important; color: var(--accent-rust); }
 .sticky-add {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 0 4px;
-  margin-top: 6px;
+  display: flex; align-items: center; gap: 14px; padding: 8px 0 4px; margin-top: 6px;
 }
-.sticky-add .s-plus {
-  flex-shrink: 0;
-  width: 22px; height: 22px;
-  border: 1.5px dashed var(--ink-soft);
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-soft);
-  font-size: 16px;
-  line-height: 1;
-  margin-top: 0;
+.s-plus {
+  flex-shrink: 0; width: 22px; height: 22px;
+  border: 1.5px dashed var(--ink-soft); border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-soft); font-size: 16px; line-height: 1;
 }
 .sticky-add input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  font-family: 'Caveat', cursive;
-  font-size: 24px;
-  color: var(--ink);
-  padding: 0;
+  flex: 1; background: transparent; border: none; outline: none;
+  font-family: 'Caveat', cursive; font-size: 24px; color: var(--ink); padding: 0;
 }
 .sticky-add input::placeholder { color: var(--ink-ghost); font-style: italic; }
-
-.sticky-foot {
-  margin-top: 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
+.sticky-foot { margin-top: 28px; display: flex; justify-content: space-between; align-items: baseline; }
 .sticky-foot .stat {
-  font-family: 'Work Sans', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  font-weight: 500;
+  font-family: 'Work Sans', sans-serif; font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500;
 }
 .sticky-foot .stat b {
-  font-family: 'Caveat', cursive;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-  margin-right: 3px;
+  font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700;
+  letter-spacing: 0; text-transform: none; margin-right: 3px;
 }
 .sticky-foot .all-clear {
-  font-family: 'Work Sans', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-sage);
-  font-weight: 500;
-  transition: opacity 0.3s ease;
+  font-family: 'Work Sans', sans-serif; font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-sage);
+  font-weight: 500; transition: opacity 0.3s ease;
 }
-
 .sticky-empty {
-  text-align: center;
-  padding: 32px 20px 16px;
-  color: var(--ink-ghost);
-  font-family: 'Caveat', cursive;
-  font-size: 20px;
+  text-align: center; padding: 32px 20px 16px;
+  color: var(--ink-ghost); font-family: 'Caveat', cursive; font-size: 20px;
 }
 
 /* ════════════════════════════════════════
    PROJECTS
    ════════════════════════════════════════ */
-.projects-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
+.projects-list { display: flex; flex-direction: column; gap: 14px; }
 .project-add-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
-  background: var(--paper-soft);
-  border: 1px dashed var(--rule);
-  border-radius: 4px;
-  cursor: pointer;
-  color: var(--ink-ghost);
-  font-family: 'Work Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  transition: all 0.15s ease;
-  width: 100%;
-  text-align: left;
+  display: flex; align-items: center; gap: 10px; padding: 14px 20px;
+  background: var(--paper-soft); border: 1px dashed var(--rule); border-radius: 4px;
+  cursor: pointer; color: var(--ink-ghost);
+  font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 500;
+  transition: all 0.15s ease; width: 100%; text-align: left;
 }
 .project-add-btn:hover { color: var(--ink-soft); border-color: var(--ink-soft); background: var(--paper-deep); }
 .project-add-btn .pa-plus {
-  width: 18px; height: 18px;
-  border: 1.5px dashed currentColor;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 14px; line-height: 1;
-  flex-shrink: 0;
+  width: 18px; height: 18px; border: 1.5px dashed currentColor; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; flex-shrink: 0;
 }
-
 .project-card {
-  background: var(--paper-soft);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  box-shadow: var(--shadow-soft);
-  overflow: hidden;
-  transition: box-shadow 0.2s ease;
+  background: var(--paper-soft); border: 1px solid var(--rule); border-radius: 4px;
+  box-shadow: var(--shadow-soft); overflow: hidden; transition: box-shadow 0.2s ease;
 }
 .project-card:hover { box-shadow: var(--shadow-card-hover); }
-
 .project-head {
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-  cursor: pointer;
-  user-select: none;
+  display: grid; grid-template-columns: auto 1fr auto auto;
+  align-items: center; gap: 16px; padding: 18px 20px;
+  cursor: pointer; user-select: none; position: relative;
 }
-.project-swatch {
-  width: 10px; height: 40px;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
+.project-swatch { width: 10px; height: 40px; border-radius: 2px; flex-shrink: 0; }
 .project-info { min-width: 0; }
-.project-title {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  color: var(--ink);
-  margin: 0 0 3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.project-sub {
-  font-size: 12px;
-  color: var(--ink-ghost);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.project-title { font-size: 17px; font-weight: 600; letter-spacing: -0.005em; color: var(--ink); margin: 0 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.project-sub { font-size: 12px; color: var(--ink-ghost); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .project-sub .dot-sep { margin: 0 6px; opacity: 0.5; }
-
-.project-progress {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  flex-shrink: 0;
-}
-.project-progress .prog-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-soft);
-  letter-spacing: 0.05em;
-}
-.prog-bar {
-  width: 80px; height: 3px;
-  background: var(--paper-deep);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.prog-fill {
-  height: 100%;
-  border-radius: 2px;
-  transition: width 0.3s ease;
-}
-
-.project-chev {
-  color: var(--ink-ghost);
-  transition: transform 0.2s ease;
-  flex-shrink: 0;
-}
-.project-card[data-open="true"] .project-chev {
-  transform: rotate(90deg);
-  color: var(--ink);
-}
-
-.project-body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-.project-card[data-open="true"] .project-body { max-height: 800px; }
-
-.project-steps {
-  border-top: 1px dashed var(--rule);
-  padding: 16px 20px 20px 46px;
-}
-
+.project-progress { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.prog-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-soft); letter-spacing: 0.05em; }
+.prog-bar { width: 80px; height: 3px; background: var(--paper-deep); border-radius: 2px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 2px; transition: width 0.3s ease; }
+.project-chev { color: var(--ink-ghost); transition: transform 0.2s ease; flex-shrink: 0; }
+.project-card[data-open="true"] .project-chev { transform: rotate(90deg); color: var(--ink); }
+.project-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.project-card[data-open="true"] .project-body { max-height: 1200px; }
+.project-steps { border-top: 1px dashed var(--rule); padding: 16px 20px 0 46px; }
 .step {
-  display: grid;
-  grid-template-columns: 20px 1fr auto;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 0;
+  display: grid; grid-template-columns: 20px 1fr auto;
+  align-items: center; gap: 14px; padding: 10px 0;
   border-bottom: 1px dashed var(--rule);
 }
 .step:last-child { border-bottom: none; }
-
 .step-check {
-  width: 16px; height: 16px;
-  border: 1.5px solid var(--ink-soft);
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.15s ease;
-  flex-shrink: 0;
+  width: 16px; height: 16px; border: 1.5px solid var(--ink-soft); border-radius: 50%;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s ease; flex-shrink: 0;
 }
 .step[data-done="true"] .step-check { background: var(--ink); border-color: var(--ink); }
 .step-check svg { opacity: 0; color: var(--paper); }
 .step[data-done="true"] .step-check svg { opacity: 1; }
-
-.step-label {
-  font-size: 14px;
-  color: var(--ink);
-  line-height: 1.4;
-}
-.step[data-done="true"] .step-label {
-  color: var(--ink-ghost);
-  text-decoration: line-through;
-  text-decoration-thickness: 1px;
-}
-
-.step-due {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-ghost);
-  padding: 3px 8px;
-  background: var(--paper-deep);
-  border-radius: 3px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
+.step-label { font-size: 14px; color: var(--ink); line-height: 1.4; }
+.step[data-done="true"] .step-label { color: var(--ink-ghost); text-decoration: line-through; text-decoration-thickness: 1px; }
+.step-due { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-ghost); padding: 3px 8px; background: var(--paper-deep); border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
 .step-due[data-urgency="soon"] { color: var(--accent-amber); background: rgba(201,135,58,0.10); }
 .step-due[data-urgency="over"] { color: var(--accent-rust);  background: rgba(176,90,58,0.10); }
-
-.step-adder {
-  margin-top: 12px;
-  padding: 10px 0;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.step-adder .sa-plus {
-  width: 16px; height: 16px;
-  border: 1.5px dashed var(--ink-ghost);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--ink-ghost);
-  font-size: 12px; line-height: 1;
-  flex-shrink: 0;
-}
-.step-adder input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  border-bottom: 1px dashed var(--rule);
-  outline: none;
-  padding: 6px 0;
-  font-family: 'Work Sans', sans-serif;
-  font-size: 14px;
-  color: var(--ink);
-  transition: border-color 0.15s ease;
-}
-.step-adder input:focus { border-bottom: 1px solid var(--ink-soft); }
+.step-adder { margin-top: 12px; padding: 10px 0; display: flex; align-items: center; gap: 14px; }
+.sa-plus { width: 16px; height: 16px; border: 1.5px dashed var(--ink-ghost); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink-ghost); font-size: 12px; line-height: 1; flex-shrink: 0; }
+.step-adder input { flex: 1; background: transparent; border: none; border-bottom: 1px dashed var(--rule); outline: none; padding: 6px 0; font-family: 'Work Sans', sans-serif; font-size: 14px; color: var(--ink); transition: border-color 0.15s ease; }
+.step-adder input:focus { border-bottom-color: var(--ink-soft); }
 .step-adder input::placeholder { color: var(--ink-ghost); }
 
-/* New project inline form */
-.new-project-form {
-  background: var(--paper-soft);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+/* Project notes */
+.project-notes-section {
+  padding: 0 20px 20px 46px;
+  border-top: 1px dashed var(--rule);
+  margin-top: 4px;
 }
-.npf-row {
-  display: flex;
-  gap: 12px;
-  align-items: flex-end;
+.project-notes-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-ghost);
+  padding: 14px 0 8px; display: flex; align-items: center; gap: 8px;
 }
-.npf-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
-}
-.npf-field.npf-narrow { flex: 0 0 120px; }
-.npf-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-ghost);
-}
-.npf-input {
-  background: transparent;
-  border: none;
-  border-bottom: 1px dashed var(--rule);
-  outline: none;
-  padding: 6px 0;
-  font-family: 'Work Sans', sans-serif;
-  font-size: 15px;
-  color: var(--ink);
-  width: 100%;
+.project-notes-label svg { opacity: 0.6; }
+.project-notes-area {
+  width: 100%; background: transparent; border: none;
+  border-bottom: 1px dashed var(--rule); outline: none;
+  padding: 6px 0 10px; resize: none; min-height: 64px;
+  font-family: 'Work Sans', sans-serif; font-size: 13px; color: var(--ink);
+  line-height: 1.6; letter-spacing: 0; overflow: hidden;
   transition: border-color 0.15s ease;
+}
+.project-notes-area:focus { border-bottom-color: var(--ink-soft); }
+.project-notes-area::placeholder { color: var(--ink-ghost); }
+
+/* Project delete */
+.project-body-footer {
+  padding: 12px 20px 16px 46px;
+  display: flex; justify-content: flex-end;
+}
+.project-delete-btn {
+  background: none; border: none; cursor: pointer;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.08em; color: var(--ink-ghost);
+  padding: 4px 8px; border-radius: 3px;
+  transition: all 0.15s ease; opacity: 0.5;
+}
+.project-delete-btn:hover { color: var(--accent-rust); opacity: 1; background: rgba(176,90,58,0.06); }
+.project-delete-btn.confirming { color: var(--accent-rust); opacity: 1; background: rgba(176,90,58,0.10); font-weight: 500; }
+
+/* New project form */
+.new-project-form {
+  background: var(--paper-soft); border: 1px solid var(--rule); border-radius: 4px;
+  padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
+}
+.npf-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.npf-field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 120px; }
+.npf-field.npf-narrow { flex: 0 0 120px; }
+.npf-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-ghost); }
+.npf-input {
+  background: transparent; border: none; border-bottom: 1px dashed var(--rule); outline: none;
+  padding: 6px 0; font-family: 'Work Sans', sans-serif; font-size: 15px; color: var(--ink);
+  width: 100%; transition: border-color 0.15s ease;
 }
 .npf-input:focus { border-bottom-color: var(--ink-soft); }
 .npf-input::placeholder { color: var(--ink-ghost); }
-.npf-actions {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-  margin-top: 4px;
-}
+.npf-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
 .npf-btn {
-  background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  font-family: 'Work Sans', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  color: var(--ink-soft);
-  padding: 6px 14px;
-  cursor: pointer;
+  background: transparent; border: 1px solid var(--rule); border-radius: 3px;
+  font-family: 'Work Sans', sans-serif; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.03em; color: var(--ink-soft); padding: 6px 14px; cursor: pointer;
   transition: all 0.12s ease;
 }
 .npf-btn:hover { background: var(--paper-deep); color: var(--ink); border-color: var(--ink-soft); }
 .npf-btn.npf-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .npf-btn.npf-primary:hover { background: var(--ink-soft); }
 .npf-swatches { display: flex; gap: 6px; margin-top: 2px; }
-.npf-swatch {
-  width: 22px; height: 22px;
-  border-radius: 4px;
-  cursor: pointer;
-  border: 2px solid transparent;
-  transition: border-color 0.15s ease;
-}
+.npf-swatch { width: 22px; height: 22px; border-radius: 4px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.15s ease; }
 .npf-swatch[data-active="true"] { border-color: var(--ink); }
+.projects-empty { text-align: center; padding: 64px 20px; color: var(--ink-ghost); font-family: 'Caveat', cursive; font-size: 22px; }
 
-.projects-empty {
-  text-align: center;
-  padding: 64px 20px;
-  color: var(--ink-ghost);
-  font-family: 'Caveat', cursive;
-  font-size: 22px;
+/* ════════════════════════════════════════
+   ONE-OFFS
+   ════════════════════════════════════════ */
+.oneoffs { display: flex; flex-direction: column; }
+.oneoffs-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0 2px 10px; border-bottom: 1px solid var(--rule); margin-bottom: 6px;
 }
+.oneoffs-head .oo-title { font-family: 'Caveat', cursive; font-size: 26px; color: var(--ink); line-height: 1; }
+.oneoffs-head .oo-sub { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-ghost); font-weight: 500; }
+.oneoff-add {
+  display: flex; align-items: center; gap: 12px; padding: 10px 2px;
+  border-bottom: 1px dashed var(--rule); margin-bottom: 4px;
+}
+.oo-plus {
+  width: 18px; height: 18px; border: 1.5px dashed var(--ink-ghost); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-ghost); font-size: 14px; line-height: 1; flex-shrink: 0;
+}
+.oneoff-add input {
+  flex: 1; background: transparent; border: none; outline: none;
+  font-family: 'Work Sans', sans-serif; font-size: 15px; color: var(--ink); padding: 6px 0;
+}
+.oneoff-add input::placeholder { color: var(--ink-ghost); }
+.oo-section-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-ghost);
+  padding: 16px 2px 6px; display: flex; align-items: center; gap: 10px;
+}
+.oo-section-label .sl-line { flex: 1; height: 1px; background: var(--rule); }
+.oneoff-item-wrap { border-bottom: 1px dashed var(--rule); }
+.oneoff-item-wrap:last-child { border-bottom: none; }
+.oneoff {
+  display: grid; grid-template-columns: 22px 1fr auto auto auto;
+  align-items: center; gap: 12px; padding: 12px 4px;
+  cursor: pointer; transition: background 0.12s ease;
+}
+.oneoff:hover { background: rgba(42,37,30,0.02); }
+.o-check {
+  width: 18px; height: 18px; border: 1.5px solid var(--ink-soft); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--paper); transition: all 0.15s ease; flex-shrink: 0;
+}
+.oneoff[data-done="true"] .o-check { background: var(--ink); border-color: var(--ink); }
+.o-check svg { opacity: 0; }
+.oneoff[data-done="true"] .o-check svg { opacity: 1; }
+.o-label { font-size: 15px; color: var(--ink); line-height: 1.4; }
+.oneoff[data-done="true"] .o-label { color: var(--ink-ghost); text-decoration: line-through; text-decoration-thickness: 1px; }
+.o-note-btn {
+  background: none; border: none; cursor: pointer; padding: 4px;
+  color: var(--ink-ghost); opacity: 0.3; transition: opacity 0.15s ease, color 0.15s ease;
+  display: flex; align-items: center;
+}
+.oneoff:hover .o-note-btn { opacity: 0.7; }
+.o-note-btn[data-active="true"] { opacity: 1; color: var(--accent-amber); }
+.o-pin {
+  background: none; border: none; cursor: pointer; padding: 4px;
+  opacity: 0.3; transition: opacity 0.15s ease;
+  color: var(--ink-soft); display: flex; align-items: center;
+}
+.oneoff:hover .o-pin { opacity: 0.7; }
+.oneoff[data-pinned="true"] .o-pin { opacity: 1; color: var(--accent-rust); }
+.o-remove {
+  background: none; border: none; color: var(--ink-ghost);
+  font-size: 18px; line-height: 1; cursor: pointer; padding: 4px 2px;
+  opacity: 0; transition: opacity 0.15s ease;
+}
+.oneoff:hover .o-remove { opacity: 0.45; }
+.o-remove:hover { opacity: 1 !important; color: var(--accent-rust); }
+
+/* One-off note area */
+.oneoff-note {
+  padding: 0 4px 12px 34px;
+}
+.oneoff-note-area {
+  width: 100%; background: rgba(42,37,30,0.02); border: none;
+  border-radius: 3px; outline: none; padding: 8px 10px; resize: none;
+  min-height: 60px; overflow: hidden;
+  font-family: 'Work Sans', sans-serif; font-size: 13px; color: var(--ink);
+  line-height: 1.6; letter-spacing: 0;
+  border: 1px dashed var(--rule);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.oneoff-note-area:focus { border-color: var(--ink-soft); background: transparent; outline: none; }
+.oneoff-note-area::placeholder { color: var(--ink-ghost); }
+
+.oneoffs-empty { text-align: center; padding: 48px 20px; color: var(--ink-ghost); font-family: 'Caveat', cursive; font-size: 20px; }
 
 /* ════════════════════════════════════════
    INBOX
    ════════════════════════════════════════ */
 .inbox-wrap { position: relative; }
-
 .inbox-capture {
-  position: sticky;
-  top: 0;
-  background: var(--paper);
-  padding-bottom: 14px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid var(--rule);
-  z-index: 2;
-  /* Paper grain continues behind sticky header */
+  position: sticky; top: 0; background: var(--paper);
+  padding-bottom: 14px; margin-bottom: 4px;
+  border-bottom: 1px solid var(--rule); z-index: 2;
   background-image:
     radial-gradient(ellipse at 20% 10%, rgba(201,135,58,0.05), transparent 60%),
     radial-gradient(ellipse at 85% 90%, rgba(122,135,102,0.05), transparent 55%);
 }
 .inbox-prompt {
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-ghost);
-  font-weight: 600;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-ghost); font-weight: 600; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
 }
 .inbox-caret {
-  display: inline-block;
-  width: 6px; height: 6px;
-  background: var(--accent-rust);
-  border-radius: 50%;
+  display: inline-block; width: 6px; height: 6px;
+  background: var(--accent-rust); border-radius: 50%;
   animation: blink 1.4s ease-in-out infinite;
 }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
 .inbox-input {
-  width: 100%;
-  background: transparent;
-  border: none;
-  outline: none;
-  font-family: 'Work Sans', sans-serif;
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--ink);
-  padding: 6px 0 8px;
-  border-bottom: 2px solid var(--ink);
-  letter-spacing: -0.01em;
+  width: 100%; background: transparent; border: none; outline: none;
+  font-family: 'Work Sans', sans-serif; font-size: 22px; font-weight: 500;
+  color: var(--ink); padding: 6px 0 8px; border-bottom: 2px solid var(--ink); letter-spacing: -0.01em;
 }
 .inbox-input::placeholder { color: var(--ink-ghost); font-weight: 400; }
-
 .inbox-hint {
-  margin-top: 10px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  color: var(--ink-ghost);
-  letter-spacing: 0.08em;
-  display: flex;
-  justify-content: space-between;
+  margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  color: var(--ink-ghost); letter-spacing: 0.08em; display: flex; justify-content: space-between;
 }
 .inbox-hint kbd {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  background: var(--paper-deep);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  padding: 1px 5px;
-  margin: 0 2px;
-  color: var(--ink-soft);
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  background: var(--paper-deep); border: 1px solid var(--rule);
+  border-radius: 3px; padding: 1px 5px; margin: 0 2px; color: var(--ink-soft);
 }
-
 .inbox-flash {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  background: var(--accent-sage);
-  color: var(--paper);
-  padding: 10px 14px;
-  font-family: 'Work Sans', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-radius: 3px;
-  transform: translateY(-120%);
-  opacity: 0;
-  transition: all 0.3s ease;
-  pointer-events: none;
-  z-index: 10;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  position: absolute; top: 0; left: 0; right: 0;
+  background: var(--accent-sage); color: var(--paper);
+  padding: 10px 14px; font-family: 'Work Sans', sans-serif; font-size: 12px;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  border-radius: 3px; transform: translateY(-120%); opacity: 0;
+  transition: all 0.3s ease; pointer-events: none; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
 }
-.inbox-flash[data-show="true"] {
-  transform: translateY(-50%);
-  opacity: 1;
-}
-
+.inbox-flash[data-show="true"] { transform: translateY(-50%); opacity: 1; }
 .inbox-list { padding-top: 14px; }
-
 .inbox-group-header {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-ghost);
-  padding: 14px 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-ghost);
+  padding: 14px 0 8px; display: flex; align-items: center; gap: 10px;
 }
-.inbox-group-header .gh-line {
-  flex: 1; height: 1px;
-  background: var(--rule);
-}
-
+.gh-line { flex: 1; height: 1px; background: var(--rule); }
 .inbox-entry {
-  display: grid;
-  grid-template-columns: 50px 1fr auto;
-  gap: 14px;
-  align-items: baseline;
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--rule);
-  position: relative;
-  animation: fadeIn 0.3s ease;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  display: grid; grid-template-columns: 50px 1fr auto;
+  gap: 14px; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px dashed var(--rule); position: relative;
+  animation: fadeIn 0.3s ease; transition: opacity 0.25s ease, transform 0.25s ease;
 }
-.inbox-entry[data-leaving="true"] {
-  opacity: 0;
-  transform: translateX(12px);
-}
+.inbox-entry[data-leaving="true"] { opacity: 0; transform: translateX(12px); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-
-.inbox-entry .ie-time {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-ghost);
-  letter-spacing: 0.03em;
-  padding-top: 2px;
-}
-.inbox-entry .ie-body {
-  font-size: 15px;
-  color: var(--ink);
-  line-height: 1.5;
-  word-wrap: break-word;
-}
-.inbox-entry .ie-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-}
+.ie-time { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-ghost); letter-spacing: 0.03em; padding-top: 2px; }
+.ie-body { font-size: 15px; color: var(--ink); line-height: 1.5; word-wrap: break-word; }
+.ie-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.05em; white-space: nowrap; }
 .ie-tag[data-kind="task"] { color: var(--accent-amber); }
 .ie-tag[data-kind="idea"] { color: var(--accent-sage); }
 .ie-tag[data-kind="note"] { color: var(--ink-ghost); }
-
 .inbox-actions {
-  grid-column: 2 / 4;
-  display: flex;
-  gap: 4px;
-  margin-top: 6px;
-  align-items: center;
-  opacity: 0;
-  transform: translateY(-2px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-  pointer-events: none;
-  max-height: 0;
-  overflow: hidden;
+  grid-column: 2 / 4; display: flex; gap: 4px; margin-top: 6px; align-items: center;
+  opacity: 0; transform: translateY(-2px); transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none; max-height: 0; overflow: hidden;
 }
 .inbox-entry:hover .inbox-actions,
 .inbox-entry:focus-within .inbox-actions {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-  max-height: 40px;
+  opacity: 1; transform: translateY(0); pointer-events: auto; max-height: 40px;
 }
-
 .ia-btn {
-  background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  font-family: 'Work Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  color: var(--ink-soft);
-  padding: 4px 10px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: all 0.12s ease;
-  white-space: nowrap;
+  background: transparent; border: 1px solid var(--rule); border-radius: 3px;
+  font-family: 'Work Sans', sans-serif; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.03em; color: var(--ink-soft); padding: 4px 10px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  transition: all 0.12s ease; white-space: nowrap;
 }
 .ia-btn:hover { background: var(--paper-deep); color: var(--ink); border-color: var(--ink-soft); }
 .ia-btn[data-kind="today"]:hover   { color: var(--accent-amber);    border-color: var(--accent-amber);    background: rgba(201,135,58,0.08); }
+.ia-btn[data-kind="oneoff"]:hover  { color: var(--accent-sage);     border-color: var(--accent-sage);     background: rgba(122,135,102,0.08); }
 .ia-btn[data-kind="project"]:hover { color: var(--accent-lavender); border-color: var(--accent-lavender); background: rgba(138,122,166,0.08); }
 .ia-btn[data-kind="discard"]:hover { color: var(--accent-rust);     border-color: var(--accent-rust);     background: rgba(176,90,58,0.06); }
 .ia-spacer { flex: 1; }
+.inbox-empty { text-align: center; padding: 64px 20px; color: var(--ink-ghost); font-family: 'Caveat', cursive; font-size: 22px; }
 
-.inbox-empty {
-  text-align: center;
-  padding: 64px 20px;
-  color: var(--ink-ghost);
-  font-family: 'Caveat', cursive;
-  font-size: 22px;
+/* ════════════════════════════════════════
+   CALENDAR
+   ════════════════════════════════════════ */
+.cal-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 0 2px 14px; border-bottom: 1px solid var(--rule); margin-bottom: 12px;
 }
+.cal-month-title { font-family: 'Caveat', cursive; font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1; }
+.cal-year { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--ink-ghost); margin-left: 8px; }
+.cal-nav { display: flex; gap: 4px; align-items: center; }
+.cal-nav button {
+  background: transparent; border: 1px solid var(--rule); border-radius: 3px;
+  width: 28px; height: 28px; cursor: pointer; font-family: inherit; color: var(--ink-soft);
+  display: flex; align-items: center; justify-content: center; transition: all 0.12s ease;
+}
+.cal-nav button:hover { background: var(--paper-deep); color: var(--ink); }
+.cal-nav .today-btn { width: auto; padding: 0 10px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.cal-dow {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em;
+  color: var(--ink-ghost); text-transform: uppercase; padding: 0 2px 8px; text-align: center;
+}
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-day {
+  aspect-ratio: 1 / 1; min-height: 64px; background: var(--paper-soft);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 6px; cursor: pointer;
+  position: relative; display: flex; flex-direction: column; transition: all 0.12s ease;
+}
+.cal-day:hover { border-color: var(--ink-soft); background: var(--paper-deep); }
+.cal-day[data-muted="true"] { opacity: 0.35; }
+.cal-day[data-today="true"] { border-color: var(--ink); border-width: 1.5px; }
+.cal-day[data-selected="true"] { background: var(--ink); border-color: var(--ink); }
+.cal-day[data-selected="true"] .cal-num { color: var(--paper); }
+.cal-num { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1; }
+.cal-day[data-today="true"] .cal-num { color: var(--accent-rust); font-weight: 700; }
+.cal-day[data-today="true"][data-selected="true"] .cal-num { color: var(--paper); }
+.cal-dots { margin-top: auto; display: flex; flex-wrap: wrap; gap: 3px; }
+.cal-dot { width: 7px; height: 7px; border-radius: 50%; }
+.cal-dot.milestone { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); }
+.cal-dot-more { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--ink-soft); margin-left: 2px; align-self: center; }
+.cal-legend {
+  display: flex; gap: 12px; padding: 10px 2px 2px; font-size: 11px;
+  color: var(--ink-ghost); align-items: center; flex-wrap: wrap;
+}
+.cal-leg { display: inline-flex; align-items: center; gap: 5px; }
+.cal-leg-mark { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-soft); }
+.cal-leg-mark.milestone { width: 8px; height: 8px; border-radius: 1px; transform: rotate(45deg); }
+.cal-events { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--rule); }
+.cal-ev-head {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-ghost); margin-bottom: 10px;
+  display: flex; justify-content: space-between;
+}
+.cal-ev-date { font-family: 'Caveat', cursive; font-size: 24px; color: var(--ink); letter-spacing: 0; text-transform: none; line-height: 1; }
+.cal-event {
+  display: grid; grid-template-columns: 10px 1fr auto;
+  gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--rule);
+}
+.cal-event:last-child { border-bottom: none; }
+.cal-ev-swatch { width: 8px; height: 8px; border-radius: 50%; }
+.cal-ev-swatch.milestone { border-radius: 1px; transform: rotate(45deg); }
+.cal-ev-text { font-size: 14px; color: var(--ink); }
+.cal-ev-project { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-ghost); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+.cal-ev-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-ghost); letter-spacing: 0.05em; white-space: nowrap; }
+.cal-event[data-done="true"] .cal-ev-text { text-decoration: line-through; color: var(--ink-ghost); }
+.cal-empty { text-align: center; padding: 32px 20px; color: var(--ink-ghost); font-family: 'Caveat', cursive; font-size: 20px; }
 </style>
 </head>
 <body>
@@ -888,126 +630,98 @@ body {
 <script type="text/babel" data-presets="react">
 const { useState, useEffect, useRef, useMemo, useCallback } = React;
 
-/* ══════════════════════════════════════════════════════
-   localStorage hook — persists any state key
-   ══════════════════════════════════════════════════════ */
+/* ── localStorage hook ── */
 function useLocalStorage(key, init) {
   const [val, setVal] = useState(() => {
     try {
-      const stored = localStorage.getItem(key);
-      if (stored !== null) return JSON.parse(stored);
+      const s = localStorage.getItem(key);
+      if (s !== null) return JSON.parse(s);
     } catch {}
     return typeof init === 'function' ? init() : init;
   });
-
   useEffect(() => {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
   }, [key, val]);
-
   return [val, setVal];
 }
 
-/* ══════════════════════════════════════════════════════
-   Seed data (used only on first load, then localStorage takes over)
-   ══════════════════════════════════════════════════════ */
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+/* ── Seed data ── */
 const PROJECT_PALETTE = ["#c9873a", "#b05a3a", "#7a8766", "#8a7aa6", "#a66f8a", "#5e7c8a"];
 
 const PROJECT_SEED = [
-  {
-    id: "p1",
-    client: "Mia & Jonas",
-    kind: "Wedding",
-    date: "Jun 14",
-    color: "#c9873a",
-    steps: [
-      { id: "s1", text: "Sign venue contract",           due: "Apr 24", done: true,  urgency: null },
-      { id: "s2", text: "Finalize guest list (120)",     due: "Apr 28", done: true,  urgency: null },
-      { id: "s3", text: "Floral proposal from Wren & Thistle", due: "Apr 30", done: false, urgency: "soon" },
-      { id: "s4", text: "Menu tasting",                 due: "May 8",  done: false, urgency: null },
-      { id: "s5", text: "Send save-the-dates",           due: "May 15", done: false, urgency: null },
-      { id: "s6", text: "Confirm band setlist",          due: "Jun 1",  done: false, urgency: null },
-    ],
-  },
-  {
-    id: "p2",
-    client: "Dahlia & Reed",
-    kind: "Wedding",
-    date: "Aug 22",
-    color: "#b05a3a",
-    steps: [
-      { id: "s1", text: "Initial consult recap",    due: "Apr 18", done: true,  urgency: null },
-      { id: "s2", text: "Mood board approved",      due: "Apr 25", done: true,  urgency: null },
-      { id: "s3", text: "Book officiant",           due: "May 2",  done: false, urgency: null },
-      { id: "s4", text: "Photography shortlist",    due: "May 10", done: false, urgency: null },
-      { id: "s5", text: "Dress fitting #1",         due: "May 20", done: false, urgency: null },
-    ],
-  },
-  {
-    id: "p3",
-    client: "Hale Atelier",
-    kind: "Brand launch",
-    date: "May 30",
-    color: "#7a8766",
-    steps: [
-      { id: "s1", text: "Copy review round 2",     due: "Apr 22", done: false, urgency: "over" },
-      { id: "s2", text: "Invite list to printer",  due: "Apr 26", done: false, urgency: "soon" },
-      { id: "s3", text: "Catering deposit",         due: "May 1",  done: false, urgency: null },
-      { id: "s4", text: "Run-of-show draft",        due: "May 12", done: false, urgency: null },
-    ],
-  },
-  {
-    id: "p4",
-    client: "Ren & Osei",
-    kind: "Anniversary dinner",
-    date: "Sep 3",
-    color: "#8a7aa6",
-    steps: [
-      { id: "s1", text: "Confirm private room at Laurel", due: "May 4",  done: false, urgency: null },
-      { id: "s2", text: "Custom menu cards",             due: "Aug 1",  done: false, urgency: null },
-    ],
-  },
+  { id:"p1", client:"Mia & Jonas",       kind:"Wedding",          date:"Jun 14", color:"#c9873a", notes:"",
+    steps:[
+      {id:"s1",text:"Sign venue contract",              due:"Apr 24",done:true, urgency:null},
+      {id:"s2",text:"Finalize guest list (120)",        due:"Apr 28",done:true, urgency:null},
+      {id:"s3",text:"Floral proposal from Wren & Thistle",due:"Apr 30",done:false,urgency:"soon"},
+      {id:"s4",text:"Menu tasting",                    due:"May 8", done:false,urgency:null},
+      {id:"s5",text:"Send save-the-dates",             due:"May 15",done:false,urgency:null},
+      {id:"s6",text:"Confirm band setlist",            due:"Jun 1", done:false,urgency:null},
+    ]},
+  { id:"p2", client:"Dahlia & Reed",     kind:"Wedding",          date:"Aug 22", color:"#b05a3a", notes:"",
+    steps:[
+      {id:"s1",text:"Initial consult recap",   due:"Apr 18",done:true, urgency:null},
+      {id:"s2",text:"Mood board approved",     due:"Apr 25",done:true, urgency:null},
+      {id:"s3",text:"Book officiant",          due:"May 2", done:false,urgency:null},
+      {id:"s4",text:"Photography shortlist",   due:"May 10",done:false,urgency:null},
+      {id:"s5",text:"Dress fitting #1",        due:"May 20",done:false,urgency:null},
+    ]},
+  { id:"p3", client:"Hale Atelier",      kind:"Brand launch",     date:"May 30", color:"#7a8766", notes:"",
+    steps:[
+      {id:"s1",text:"Copy review round 2",    due:"Apr 22",done:false,urgency:"over"},
+      {id:"s2",text:"Invite list to printer", due:"Apr 26",done:false,urgency:"soon"},
+      {id:"s3",text:"Catering deposit",       due:"May 1", done:false,urgency:null},
+      {id:"s4",text:"Run-of-show draft",      due:"May 12",done:false,urgency:null},
+    ]},
+  { id:"p4", client:"Ren & Osei",        kind:"Anniversary dinner",date:"Sep 3", color:"#8a7aa6", notes:"",
+    steps:[
+      {id:"s1",text:"Confirm private room at Laurel",due:"May 4",done:false,urgency:null},
+      {id:"s2",text:"Custom menu cards",            due:"Aug 1",done:false,urgency:null},
+    ]},
 ];
 
-/* ══════════════════════════════════════════════════════
-   Utilities
-   ══════════════════════════════════════════════════════ */
+const ONEOFFS_SEED = [
+  {id:"o1",text:"Renew passport before July",              done:false,pinned:true, notes:""},
+  {id:"o2",text:"Return library books",                   done:false,pinned:false,notes:""},
+  {id:"o3",text:"Buy birthday gift for Kai",              done:false,pinned:true, notes:""},
+  {id:"o4",text:"Swap out car air filter",                done:false,pinned:false,notes:""},
+  {id:"o5",text:"Mail thank-you note to Aunt Rose",       done:true, pinned:false,notes:""},
+  {id:"o6",text:"Set up dentist appointment",             done:false,pinned:false,notes:""},
+];
+
+/* ── Inbox helpers ── */
 function classifyInbox(text) {
   const t = text.toLowerCase();
   if (/\b(idea|maybe|what if|try|concept)\b/.test(t)) return "idea";
   if (/\b(call|email|send|book|buy|pick up|schedule|follow up|ask|confirm|reply)\b/.test(t) || /\?$/.test(t.trim())) return "task";
   return "note";
 }
-
 function formatTime(iso) {
-  const d = new Date(iso);
-  return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
+  return new Date(iso).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}).toLowerCase().replace(' ','');
 }
-
 function groupLabel(iso) {
   const d = new Date(iso);
   const todayMid = new Date(); todayMid.setHours(0,0,0,0);
-  const msgMid = new Date(d); msgMid.setHours(0,0,0,0);
+  const msgMid   = new Date(d); msgMid.setHours(0,0,0,0);
   const diff = Math.round((todayMid - msgMid) / 86400000);
   if (diff === 0) return "Today";
   if (diff === 1) return "Yesterday";
-  if (diff < 7) return d.toLocaleDateString([], { weekday: 'long' });
-  return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+  if (diff < 7)  return d.toLocaleDateString([], {weekday:'long'});
+  return d.toLocaleDateString([], {month:'short', day:'numeric'});
 }
 
-function uid() {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+/* ── Auto-resize textarea ── */
+function autoResize(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
 }
 
-/* ══════════════════════════════════════════════════════
-   TODAY — sticky note
-   ══════════════════════════════════════════════════════ */
-const STICKY_BG = {
-  yellow: "var(--sticky-yellow)",
-  pink:   "var(--sticky-pink)",
-  blue:   "var(--sticky-blue)",
-  mint:   "var(--sticky-mint)",
-};
-
+/* ════════════════════════════════════════
+   TODAY
+   ════════════════════════════════════════ */
 function Today({ items, setItems }) {
   const [text, setText] = useState("");
   const inputRef = useRef(null);
@@ -1016,165 +730,101 @@ function Today({ items, setItems }) {
     e.preventDefault();
     const t = text.trim();
     if (!t) return;
-    setItems(prev => [...prev, { id: uid(), text: t, done: false }]);
+    setItems(prev => [...prev, {id:uid(), text:t, done:false}]);
     setText("");
   };
-
-  const toggle = (id) => setItems(prev => prev.map(i => i.id === id ? { ...i, done: !i.done } : i));
-  const remove = (id) => setItems(prev => prev.filter(i => i.id !== id));
+  const toggle = (id) => setItems(prev => prev.map(i => i.id===id ? {...i,done:!i.done} : i));
+  const remove = (id) => setItems(prev => prev.filter(i => i.id!==id));
 
   const done  = items.filter(i => i.done).length;
   const total = items.length;
   const allClear = total > 0 && done === total;
-
   const today = new Date();
-  const dayStr  = today.toLocaleDateString([], { weekday: 'long' });
-  const dateStr = today.toLocaleDateString([], { month: 'short', day: 'numeric' }).toUpperCase();
 
   return (
     <div className="sticky-wrap">
-      <div className="sticky" style={{ background: STICKY_BG.yellow }}>
+      <div className="sticky" style={{background:"var(--sticky-yellow)"}}>
         <h2>
           <span>Today</span>
-          <span className="meta">{dayStr} · {dateStr}</span>
+          <span className="meta">
+            {today.toLocaleDateString([],{weekday:'long'})} · {today.toLocaleDateString([],{month:'short',day:'numeric'}).toUpperCase()}
+          </span>
         </h2>
-
         <div className="sticky-list">
-          {items.length === 0 && (
-            <div className="sticky-empty">nothing on the list yet.</div>
-          )}
-
+          {items.length === 0 && <div className="sticky-empty">nothing on the list yet.</div>}
           {items.map(item => (
-            <div
-              key={item.id}
-              className="sticky-item"
-              data-done={item.done}
-              onClick={() => toggle(item.id)}
-            >
+            <div key={item.id} className="sticky-item" data-done={item.done} onClick={() => toggle(item.id)}>
               <div className="s-check">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                  <path d="M2 6.5L5 9L10 3" stroke={STICKY_BG.yellow.startsWith("var") ? "#f4d96b" : "#f4d96b"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M2 6.5L5 9L10 3" stroke="#f4d96b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
               <div className="s-label">{item.text}</div>
-              <button
-                className="s-remove"
-                onClick={e => { e.stopPropagation(); remove(item.id); }}
-                aria-label="Remove"
-              >×</button>
+              <button className="s-remove" onClick={e=>{e.stopPropagation();remove(item.id);}}>×</button>
             </div>
           ))}
-
           <form className="sticky-add" onSubmit={add}>
             <div className="s-plus">+</div>
-            <input
-              ref={inputRef}
-              value={text}
-              onChange={e => setText(e.target.value)}
-              placeholder="add something for today…"
-            />
+            <input ref={inputRef} value={text} onChange={e=>setText(e.target.value)} placeholder="add something for today…"/>
           </form>
         </div>
-
         <div className="sticky-foot">
-          <div className="stat">
-            <b>{done}</b> of <b>{total}</b> done
-          </div>
-          <div className="all-clear" style={{ opacity: allClear ? 1 : 0 }}>
-            ✓ all clear
-          </div>
+          <div className="stat"><b>{done}</b> of <b>{total}</b> done</div>
+          <div className="all-clear" style={{opacity: allClear ? 1 : 0}}>✓ all clear</div>
         </div>
       </div>
     </div>
   );
 }
 
-/* ══════════════════════════════════════════════════════
-   STEP ADDER — tiny form inside a project
-   ══════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   PROJECTS
+   ════════════════════════════════════════ */
 function StepAdder({ onAdd }) {
   const [v, setV] = useState("");
   return (
-    <form className="step-adder" onSubmit={e => { e.preventDefault(); if (v.trim()) { onAdd(v.trim()); setV(""); } }}>
+    <form className="step-adder" onSubmit={e=>{e.preventDefault(); if(v.trim()){onAdd(v.trim());setV("");}}}>
       <div className="sa-plus">+</div>
-      <input
-        value={v}
-        onChange={e => setV(e.target.value)}
-        placeholder="add a step…"
-      />
+      <input value={v} onChange={e=>setV(e.target.value)} placeholder="add a step…"/>
     </form>
   );
 }
 
-/* ══════════════════════════════════════════════════════
-   NEW PROJECT FORM
-   ══════════════════════════════════════════════════════ */
 function NewProjectForm({ onSave, onCancel, nextColor }) {
   const [client, setClient] = useState("");
   const [kind,   setKind]   = useState("");
   const [date,   setDate]   = useState("");
   const [color,  setColor]  = useState(nextColor);
-  const clientRef = useRef(null);
-
-  useEffect(() => { clientRef.current?.focus(); }, []);
+  const ref = useRef(null);
+  useEffect(() => { ref.current?.focus(); }, []);
 
   const submit = (e) => {
     e.preventDefault();
     if (!client.trim()) return;
-    onSave({
-      id:     uid(),
-      client: client.trim().slice(0, 60),
-      kind:   kind.trim() || "Project",
-      date:   date.trim() || "—",
-      color,
-      steps:  [],
-    });
+    onSave({id:uid(), client:client.trim().slice(0,60), kind:kind.trim()||"Project", date:date.trim()||"—", color, notes:"", steps:[]});
   };
-
   return (
     <form className="new-project-form" onSubmit={submit}>
       <div className="npf-row">
         <div className="npf-field">
           <div className="npf-label">Client / project name</div>
-          <input
-            ref={clientRef}
-            className="npf-input"
-            value={client}
-            onChange={e => setClient(e.target.value)}
-            placeholder="e.g. Mia & Jonas"
-          />
+          <input ref={ref} className="npf-input" value={client} onChange={e=>setClient(e.target.value)} placeholder="e.g. Mia & Jonas"/>
         </div>
         <div className="npf-field npf-narrow">
           <div className="npf-label">Type</div>
-          <input
-            className="npf-input"
-            value={kind}
-            onChange={e => setKind(e.target.value)}
-            placeholder="Wedding"
-          />
+          <input className="npf-input" value={kind} onChange={e=>setKind(e.target.value)} placeholder="Wedding"/>
         </div>
       </div>
       <div className="npf-row">
         <div className="npf-field npf-narrow">
           <div className="npf-label">Due date</div>
-          <input
-            className="npf-input"
-            value={date}
-            onChange={e => setDate(e.target.value)}
-            placeholder="Jun 14"
-          />
+          <input className="npf-input" value={date} onChange={e=>setDate(e.target.value)} placeholder="Jun 14"/>
         </div>
         <div className="npf-field">
           <div className="npf-label">Color</div>
           <div className="npf-swatches">
             {PROJECT_PALETTE.map(c => (
-              <div
-                key={c}
-                className="npf-swatch"
-                data-active={color === c}
-                style={{ background: c }}
-                onClick={() => setColor(c)}
-              />
+              <div key={c} className="npf-swatch" data-active={color===c} style={{background:c}} onClick={()=>setColor(c)}/>
             ))}
           </div>
         </div>
@@ -1187,29 +837,35 @@ function NewProjectForm({ onSave, onCancel, nextColor }) {
   );
 }
 
-/* ══════════════════════════════════════════════════════
-   PROJECTS
-   ══════════════════════════════════════════════════════ */
 function Projects({ projects, setProjects }) {
   const [openId,   setOpenId]   = useState(() => projects[0]?.id || null);
   const [adding,   setAdding]   = useState(false);
+  const [confirmDel, setConfirmDel] = useState(null);
 
-  const toggleCard = (id) => setOpenId(prev => prev === id ? null : id);
+  const toggleCard  = (id) => setOpenId(prev => prev===id ? null : id);
 
-  const toggleStep = (pid, sid) => {
+  const toggleStep = (pid, sid) =>
     setProjects(prev => prev.map(p =>
-      p.id === pid
-        ? { ...p, steps: p.steps.map(s => s.id === sid ? { ...s, done: !s.done } : s) }
-        : p
+      p.id===pid ? {...p, steps:p.steps.map(s=>s.id===sid?{...s,done:!s.done}:s)} : p
     ));
-  };
 
-  const addStep = (pid, text) => {
+  const addStep = (pid, text) =>
     setProjects(prev => prev.map(p =>
-      p.id === pid
-        ? { ...p, steps: [...p.steps, { id: uid(), text, due: "—", done: false, urgency: null }] }
-        : p
+      p.id===pid ? {...p, steps:[...p.steps,{id:uid(),text,due:"—",done:false,urgency:null}]} : p
     ));
+
+  const updateNotes = (pid, notes) =>
+    setProjects(prev => prev.map(p => p.id===pid ? {...p,notes} : p));
+
+  const deleteProject = (pid) => {
+    if (confirmDel === pid) {
+      setProjects(prev => prev.filter(p => p.id!==pid));
+      setConfirmDel(null);
+      setOpenId(null);
+    } else {
+      setConfirmDel(pid);
+      setTimeout(() => setConfirmDel(c => c===pid ? null : c), 3000);
+    }
   };
 
   const addProject = (proj) => {
@@ -1222,35 +878,27 @@ function Projects({ projects, setProjects }) {
 
   return (
     <div className="projects-list">
-      {projects.length === 0 && !adding && (
+      {projects.length===0 && !adding && (
         <div className="projects-empty">no active projects — add one below.</div>
       )}
-
       {projects.map(p => {
-        const doneCount  = p.steps.filter(s => s.done).length;
+        const doneCount  = p.steps.filter(s=>s.done).length;
         const totalCount = p.steps.length;
-        const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
-        const isOpen = openId === p.id;
-
+        const pct   = totalCount ? Math.round((doneCount/totalCount)*100) : 0;
+        const isOpen = openId===p.id;
         return (
           <div key={p.id} className="project-card" data-open={isOpen}>
-            <div className="project-head" onClick={() => toggleCard(p.id)}>
-              <div className="project-swatch" style={{ background: p.color }} />
+            <div className="project-head" onClick={()=>toggleCard(p.id)}>
+              <div className="project-swatch" style={{background:p.color}}/>
               <div className="project-info">
                 <div className="project-title">{p.client}</div>
                 <div className="project-sub">
-                  {p.kind}
-                  <span className="dot-sep">·</span>
-                  {p.date}
-                  <span className="dot-sep">·</span>
-                  {totalCount} step{totalCount !== 1 ? 's' : ''}
+                  {p.kind}<span className="dot-sep">·</span>{p.date}<span className="dot-sep">·</span>{totalCount} step{totalCount!==1?'s':''}
                 </div>
               </div>
               <div className="project-progress">
                 <div className="prog-num">{doneCount}/{totalCount}</div>
-                <div className="prog-bar">
-                  <div className="prog-fill" style={{ width: pct + "%", background: p.color }} />
-                </div>
+                <div className="prog-bar"><div className="prog-fill" style={{width:pct+"%",background:p.color}}/></div>
               </div>
               <div className="project-chev">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -1260,29 +908,54 @@ function Projects({ projects, setProjects }) {
             </div>
 
             <div className="project-body">
+              {/* Steps */}
               <div className="project-steps">
-                {p.steps.length === 0 && (
-                  <div style={{ fontFamily: "'Caveat', cursive", fontSize: 18, color: "var(--ink-ghost)", paddingBottom: 12 }}>
+                {p.steps.length===0 && (
+                  <div style={{fontFamily:"'Caveat',cursive",fontSize:18,color:"var(--ink-ghost)",paddingBottom:12}}>
                     no steps yet — add your first one below.
                   </div>
                 )}
                 {p.steps.map(s => (
                   <div key={s.id} className="step" data-done={s.done}>
-                    <div className="step-check" onClick={() => toggleStep(p.id, s.id)}>
+                    <div className="step-check" onClick={()=>toggleStep(p.id,s.id)}>
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
                         <path d="M2 5.5L4 7.5L8 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     </div>
                     <div className="step-label">{s.text}</div>
-                    <div
-                      className="step-due"
-                      data-urgency={s.done ? null : (s.urgency || null)}
-                    >
-                      {s.due}
-                    </div>
+                    <div className="step-due" data-urgency={s.done?null:(s.urgency||null)}>{s.due}</div>
                   </div>
                 ))}
-                <StepAdder onAdd={(text) => addStep(p.id, text)} />
+                <StepAdder onAdd={(text)=>addStep(p.id,text)}/>
+              </div>
+
+              {/* Notes */}
+              <div className="project-notes-section">
+                <div className="project-notes-label">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+                    <path d="M2 3h8M2 6h6M2 9h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
+                  </svg>
+                  Notes
+                </div>
+                <textarea
+                  className="project-notes-area"
+                  value={p.notes||""}
+                  placeholder="Add context, links, vendor contacts, or anything useful…"
+                  onChange={e=>updateNotes(p.id,e.target.value)}
+                  onInput={e=>autoResize(e.target)}
+                  ref={el=>{ if(el && p.notes) autoResize(el); }}
+                  rows={3}
+                />
+              </div>
+
+              {/* Delete */}
+              <div className="project-body-footer">
+                <button
+                  className={"project-delete-btn" + (confirmDel===p.id?" confirming":"")}
+                  onClick={()=>deleteProject(p.id)}
+                >
+                  {confirmDel===p.id ? "Confirm delete?" : "Delete project"}
+                </button>
               </div>
             </div>
           </div>
@@ -1290,57 +963,274 @@ function Projects({ projects, setProjects }) {
       })}
 
       {adding ? (
-        <NewProjectForm
-          nextColor={nextColor}
-          onSave={addProject}
-          onCancel={() => setAdding(false)}
-        />
+        <NewProjectForm nextColor={nextColor} onSave={addProject} onCancel={()=>setAdding(false)}/>
       ) : (
-        <button className="project-add-btn" onClick={() => setAdding(true)}>
-          <span className="pa-plus">+</span>
-          New project
+        <button className="project-add-btn" onClick={()=>setAdding(true)}>
+          <span className="pa-plus">+</span> New project
         </button>
       )}
     </div>
   );
 }
 
-/* ══════════════════════════════════════════════════════
+/* ════════════════════════════════════════
+   ONE-OFFS
+   ════════════════════════════════════════ */
+function OneOffs({ items, setItems }) {
+  const [text, setText]       = useState("");
+  const [noteOpen, setNoteOpen] = useState({});
+  const inputRef = useRef(null);
+
+  const add = (e) => {
+    e.preventDefault();
+    const t = text.trim();
+    if (!t) return;
+    setItems(prev => [{id:uid(),text:t,done:false,pinned:false,notes:""}, ...prev]);
+    setText("");
+  };
+  const toggle = (id) => setItems(prev => prev.map(i=>i.id===id?{...i,done:!i.done}:i));
+  const pin    = (id) => setItems(prev => prev.map(i=>i.id===id?{...i,pinned:!i.pinned}:i));
+  const remove = (id) => setItems(prev => prev.filter(i=>i.id!==id));
+  const updateNote = (id, notes) => setItems(prev => prev.map(i=>i.id===id?{...i,notes}:i));
+  const toggleNote = (id, e) => { e.stopPropagation(); setNoteOpen(n=>({...n,[id]:!n[id]})); };
+
+  const pinned = items.filter(i=>i.pinned && !i.done);
+  const active = items.filter(i=>!i.pinned && !i.done);
+  const done   = items.filter(i=>i.done);
+
+  const NoteIcon = ({active}) => (
+    <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+      <rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" strokeWidth="1.4"/>
+      <path d="M4.5 5h5M4.5 7.5h3.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
+    </svg>
+  );
+  const PinIcon = ({pinned}) => (
+    <svg width="12" height="14" viewBox="0 0 12 14" fill={pinned?"currentColor":"none"} stroke="currentColor" strokeWidth="1.4">
+      <path d="M6 1L6 8M3 5L9 5L10 9L2 9ZM6 9L6 13" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+
+  const renderItem = (i) => (
+    <div key={i.id} className="oneoff-item-wrap">
+      <div className="oneoff" data-done={i.done} data-pinned={i.pinned} onClick={()=>toggle(i.id)}>
+        <div className="o-check">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M2 5.5L4 7.5L8 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
+        <div className="o-label">{i.text}</div>
+        <button className="o-note-btn" data-active={!!(noteOpen[i.id]||i.notes)} onClick={e=>toggleNote(i.id,e)} title="Toggle note">
+          <NoteIcon active={!!(noteOpen[i.id]||i.notes)}/>
+        </button>
+        <button className="o-pin" onClick={e=>{e.stopPropagation();pin(i.id);}} title={i.pinned?"Unpin":"Pin"}>
+          <PinIcon pinned={i.pinned}/>
+        </button>
+        <button className="o-remove" onClick={e=>{e.stopPropagation();remove(i.id);}}>×</button>
+      </div>
+      {(noteOpen[i.id] || i.notes) && (
+        <div className="oneoff-note">
+          <textarea
+            className="oneoff-note-area"
+            value={i.notes||""}
+            placeholder="Add a note, link, or anything helpful…"
+            onClick={e=>e.stopPropagation()}
+            onChange={e=>updateNote(i.id,e.target.value)}
+            onInput={e=>autoResize(e.target)}
+            ref={el=>{ if(el) { autoResize(el); if(!i.notes) el.focus(); } }}
+            rows={2}
+          />
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="oneoffs">
+      <div className="oneoffs-head">
+        <div className="oo-title">One-offs</div>
+        <div className="oo-sub">{active.length+pinned.length} open · {done.length} done</div>
+      </div>
+      <form className="oneoff-add" onSubmit={add}>
+        <div className="oo-plus">+</div>
+        <input ref={inputRef} value={text} onChange={e=>setText(e.target.value)} placeholder="something small you don't want to forget…"/>
+      </form>
+      {pinned.length>0 && <>
+        <div className="oo-section-label"><span>Pinned</span><span className="sl-line"/><span>{pinned.length}</span></div>
+        {pinned.map(renderItem)}
+      </>}
+      {active.length>0 && <>
+        <div className="oo-section-label"><span>Loose ends</span><span className="sl-line"/><span>{active.length}</span></div>
+        {active.map(renderItem)}
+      </>}
+      {done.length>0 && <>
+        <div className="oo-section-label"><span>Done</span><span className="sl-line"/><span>{done.length}</span></div>
+        {done.map(renderItem)}
+      </>}
+      {items.length===0 && <div className="oneoffs-empty">no loose ends — nice.</div>}
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════
+   CALENDAR
+   ════════════════════════════════════════ */
+const MONTHS      = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function parseShortDate(str) {
+  if (!str || str==="—") return null;
+  const m = str.match(/^([A-Za-z]{3})\s*(\d{1,2})$/);
+  if (!m) return null;
+  const monIdx = MONTHS.indexOf(m[1]);
+  if (monIdx<0) return null;
+  return new Date(new Date().getFullYear(), monIdx, parseInt(m[2],10));
+}
+function sameDay(a,b) {
+  return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+}
+
+function Calendar({ projects }) {
+  const today = new Date();
+  const [view, setView]         = useState({y:today.getFullYear(), m:today.getMonth()});
+  const [selected, setSelected] = useState(today);
+
+  const events = useMemo(() => {
+    const out = [];
+    projects.forEach(p => {
+      const pd = parseShortDate(p.date);
+      if (pd) out.push({date:pd, kind:"milestone", project:p, text:p.client+" — "+p.kind, color:p.color, done:false});
+      p.steps.forEach(s => {
+        const sd = parseShortDate(s.due);
+        if (sd) out.push({date:sd, kind:"step", project:p, text:s.text, color:p.color, done:s.done});
+      });
+    });
+    return out;
+  }, [projects]);
+
+  const eventsByDay = useMemo(() => {
+    const map = new Map();
+    events.forEach(ev => {
+      const key = ev.date.toDateString();
+      if (!map.has(key)) map.set(key,[]);
+      map.get(key).push(ev);
+    });
+    return map;
+  }, [events]);
+
+  const firstOfMonth = new Date(view.y, view.m, 1);
+  const startWeekday = firstOfMonth.getDay();
+  const gridStart    = new Date(view.y, view.m, 1-startWeekday);
+  const cells = Array.from({length:42}, (_,i) => { const d=new Date(gridStart); d.setDate(gridStart.getDate()+i); return d; });
+
+  const nav = (delta) => setView(v => {
+    let m=v.m+delta, y=v.y;
+    if(m<0){m=11;y--;} if(m>11){m=0;y++;}
+    return {y,m};
+  });
+  const goToday = () => { setView({y:today.getFullYear(),m:today.getMonth()}); setSelected(today); };
+
+  const selectedEvents = (eventsByDay.get(selected.toDateString())||[]).slice().sort((a,b)=>a.kind==="milestone"?-1:1);
+
+  return (
+    <div>
+      <div className="cal-head">
+        <div>
+          <span className="cal-month-title">{MONTHS_LONG[view.m]}</span>
+          <span className="cal-year">{view.y}</span>
+        </div>
+        <div className="cal-nav">
+          <button onClick={()=>nav(-1)}>‹</button>
+          <button className="today-btn" onClick={goToday}>Today</button>
+          <button onClick={()=>nav(1)}>›</button>
+        </div>
+      </div>
+
+      <div className="cal-dow">
+        {["S","M","T","W","T","F","S"].map((d,i)=><div key={i}>{d}</div>)}
+      </div>
+
+      <div className="cal-grid">
+        {cells.map((d,i)=>{
+          const inMonth  = d.getMonth()===view.m;
+          const isToday  = sameDay(d,today);
+          const isSel    = sameDay(d,selected);
+          const dayEvs   = eventsByDay.get(d.toDateString())||[];
+          const shown    = dayEvs.slice(0,4);
+          const extra    = dayEvs.length-shown.length;
+          return (
+            <div key={i} className="cal-day" data-muted={!inMonth} data-today={isToday} data-selected={isSel} onClick={()=>setSelected(d)}>
+              <div className="cal-num">{d.getDate()}</div>
+              <div className="cal-dots">
+                {shown.map((ev,j)=>(
+                  <div key={j} className={"cal-dot"+(ev.kind==="milestone"?" milestone":"")} style={{background:ev.color,opacity:ev.done?0.35:1}} title={ev.text}/>
+                ))}
+                {extra>0 && <div className="cal-dot-more">+{extra}</div>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="cal-legend">
+        <span className="cal-leg"><span className="cal-leg-mark"/>step due</span>
+        <span className="cal-leg"><span className="cal-leg-mark milestone"/>project date</span>
+        <span style={{flex:1}}/>
+        <span className="cal-leg">{events.length} total · {events.filter(e=>!e.done).length} upcoming</span>
+      </div>
+
+      <div className="cal-events">
+        <div className="cal-ev-head">
+          <span className="cal-ev-date">{selected.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</span>
+          <span>{selectedEvents.length} event{selectedEvents.length===1?'':'s'}</span>
+        </div>
+        {selectedEvents.length===0 ? (
+          <div className="cal-empty">nothing scheduled — enjoy the quiet.</div>
+        ) : selectedEvents.map((ev,i)=>(
+          <div key={i} className="cal-event" data-done={ev.done}>
+            <div className={"cal-ev-swatch"+(ev.kind==="milestone"?" milestone":"")} style={{background:ev.color}}/>
+            <div>
+              <div className="cal-ev-text">{ev.text}</div>
+              <div className="cal-ev-project">{ev.project.client}{ev.kind==="milestone"?" · "+ev.project.date:""}</div>
+            </div>
+            <div className="cal-ev-meta">{ev.kind==="milestone"?"MILESTONE":"DUE"}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════
    INBOX
-   ══════════════════════════════════════════════════════ */
-function Inbox({ entries, setEntries, onFileToday, onFileProject }) {
+   ════════════════════════════════════════ */
+function Inbox({ entries, setEntries, onFileToday, onFileOneoff, onFileProject }) {
   const [text,    setText]    = useState("");
   const [flash,   setFlash]   = useState(null);
   const [leaving, setLeaving] = useState({});
   const inputRef = useRef(null);
-
   useEffect(() => { inputRef.current?.focus(); }, []);
 
   const submit = (e) => {
     e.preventDefault();
     const t = text.trim();
     if (!t) return;
-    const entry = { id: uid(), text: t, kind: classifyInbox(t), ts: new Date().toISOString() };
-    setEntries(prev => [entry, ...prev]);
+    const entry = {id:uid(), text:t, kind:classifyInbox(t), ts:new Date().toISOString()};
+    setEntries(prev => [entry,...prev]);
     setText("");
     setFlash(entry.kind);
-    setTimeout(() => setFlash(null), 1400);
+    setTimeout(()=>setFlash(null),1400);
   };
 
   const removeWithFade = (id) => {
-    setLeaving(l => ({ ...l, [id]: true }));
-    setTimeout(() => setEntries(prev => prev.filter(e => e.id !== id)), 250);
+    setLeaving(l=>({...l,[id]:true}));
+    setTimeout(()=>setEntries(prev=>prev.filter(e=>e.id!==id)),250);
   };
-
-  const moveToToday   = (entry) => { onFileToday(entry.text);   removeWithFade(entry.id); };
-  const moveToProject = (entry) => { onFileProject(entry.text); removeWithFade(entry.id); };
-  const discard       = (entry) => { removeWithFade(entry.id); };
 
   const grouped = useMemo(() => {
     const map = new Map();
     entries.forEach(e => {
       const key = groupLabel(e.ts);
-      if (!map.has(key)) map.set(key, []);
+      if (!map.has(key)) map.set(key,[]);
       map.get(key).push(e);
     });
     return Array.from(map.entries());
@@ -1349,56 +1239,39 @@ function Inbox({ entries, setEntries, onFileToday, onFileProject }) {
   return (
     <div className="inbox-wrap">
       <form className="inbox-capture" onSubmit={submit}>
-        <div className="inbox-prompt">
-          <span className="inbox-caret" />
-          Capture
-        </div>
-        <input
-          ref={inputRef}
-          className="inbox-input"
-          value={text}
-          onChange={e => setText(e.target.value)}
-          placeholder="What's on your mind?"
-          autoComplete="off"
-        />
+        <div className="inbox-prompt"><span className="inbox-caret"/>Capture</div>
+        <input ref={inputRef} className="inbox-input" value={text} onChange={e=>setText(e.target.value)} placeholder="What's on your mind?" autoComplete="off"/>
         <div className="inbox-hint">
           <span><kbd>↵</kbd> to log · auto-tagged as task · idea · note</span>
           <span>{entries.length} in log</span>
         </div>
         <div className="inbox-flash" data-show={!!flash}>
-          <span>✓ logged as {flash || ''}</span>
-          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, opacity: 0.8 }}>
-            {new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase()}
+          <span>✓ logged as {flash||''}</span>
+          <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,opacity:0.8}}>
+            {new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).toLowerCase()}
           </span>
         </div>
       </form>
 
       <div className="inbox-list">
-        {entries.length === 0 ? (
+        {entries.length===0 ? (
           <div className="inbox-empty">nothing here yet — just type and hit enter.</div>
-        ) : grouped.map(([label, group]) => (
+        ) : grouped.map(([label,group])=>(
           <div key={label}>
             <div className="inbox-group-header">
-              <span>{label}</span>
-              <span className="gh-line" />
-              <span>{group.length}</span>
+              <span>{label}</span><span className="gh-line"/><span>{group.length}</span>
             </div>
-            {group.map(e => (
+            {group.map(e=>(
               <div key={e.id} className="inbox-entry" data-leaving={!!leaving[e.id]}>
                 <div className="ie-time">{formatTime(e.ts)}</div>
                 <div className="ie-body">{e.text}</div>
                 <div className="ie-tag" data-kind={e.kind}>{e.kind}</div>
                 <div className="inbox-actions">
-                  <button className="ia-btn" data-kind="today"   onClick={() => moveToToday(e)}>
-                    → Today
-                  </button>
-                  <button className="ia-btn" data-kind="project" onClick={() => moveToProject(e)}>
-                    → Project
-                  </button>
-                  <div className="ia-spacer" />
-                  <button className="ia-btn" data-kind="discard" onClick={() => discard(e)}>
-                    Discard
-                  </button>
+                  <button className="ia-btn" data-kind="today"   onClick={()=>{onFileToday(e.text);   removeWithFade(e.id);}}>→ Today</button>
+                  <button className="ia-btn" data-kind="oneoff"  onClick={()=>{onFileOneoff(e.text);  removeWithFade(e.id);}}>→ One-off</button>
+                  <button className="ia-btn" data-kind="project" onClick={()=>{onFileProject(e.text); removeWithFade(e.id);}}>→ Project</button>
+                  <div className="ia-spacer"/>
+                  <button className="ia-btn" data-kind="discard" onClick={()=>removeWithFade(e.id)}>Discard</button>
                 </div>
               </div>
             ))}
@@ -1409,94 +1282,79 @@ function Inbox({ entries, setEntries, onFileToday, onFileProject }) {
   );
 }
 
-/* ══════════════════════════════════════════════════════
+/* ════════════════════════════════════════
    APP
-   ══════════════════════════════════════════════════════ */
+   ════════════════════════════════════════ */
 function App() {
   const [tab,      setTab]      = useLocalStorage('stickit-tab',      'inbox');
   const [today,    setToday]    = useLocalStorage('stickit-today',    []);
   const [projects, setProjects] = useLocalStorage('stickit-projects', PROJECT_SEED);
   const [inbox,    setInbox]    = useLocalStorage('stickit-inbox',    []);
+  const [oneoffs,  setOneoffs]  = useLocalStorage('stickit-oneoffs',  ONEOFFS_SEED);
 
-  const persistTab = (t) => setTab(t);
+  const todayOpen    = today.filter(i=>!i.done).length;
+  const inboxCount   = inbox.length;
+  const oneoffsOpen  = oneoffs.filter(i=>!i.done).length;
+  const openSteps    = projects.reduce((n,p)=>n+p.steps.filter(s=>!s.done).length,0);
 
-  const todayOpen   = today.filter(i => !i.done).length;
-  const projectsLen = projects.length;
-  const inboxCount  = inbox.length;
-  const openSteps   = projects.reduce((n, p) => n + p.steps.filter(s => !s.done).length, 0);
-
-  const dateStr = new Date().toLocaleDateString([], {
-    weekday: 'short', month: 'short', day: 'numeric'
-  }).toUpperCase();
+  const dateStr = new Date().toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'}).toUpperCase();
 
   const fileToday = useCallback((text) => {
-    setToday(prev => [...prev, { id: uid(), text, done: false }]);
+    setToday(prev=>[...prev,{id:uid(),text,done:false}]);
     setTab('today');
   }, []);
-
+  const fileOneoff = useCallback((text) => {
+    setOneoffs(prev=>[{id:uid(),text,done:false,pinned:false,notes:""},...prev]);
+    setTab('oneoffs');
+  }, []);
   const fileProject = useCallback((text) => {
     const color = PROJECT_PALETTE[projects.length % PROJECT_PALETTE.length];
-    const np = {
-      id:     uid(),
-      client: text.length > 40 ? text.slice(0, 40) + "…" : text,
-      kind:   "New project",
-      date:   "—",
-      color,
-      steps:  [],
-    };
-    setProjects(prev => [...prev, np]);
+    setProjects(prev=>[...prev,{id:uid(),client:text.length>40?text.slice(0,40)+"…":text,kind:"New project",date:"—",color,notes:"",steps:[]}]);
     setTab('projects');
   }, [projects.length]);
 
   return (
     <div className="app">
-      {/* Top bar */}
       <div className="topbar">
-        <div className="wordmark">stick it<span className="dot" /></div>
+        <div className="wordmark">stick it<span className="dot"/></div>
         <div className="date-chip">{dateStr}</div>
       </div>
 
-      {/* Tab bar */}
       <div className="tabs">
-        <button className="tab" data-active={tab === 'inbox'}    onClick={() => persistTab('inbox')}>
+        <button className="tab" data-active={tab==='inbox'}    onClick={()=>setTab('inbox')}>
           Inbox<span className="count">{inboxCount}</span>
         </button>
-        <button className="tab" data-active={tab === 'today'}    onClick={() => persistTab('today')}>
+        <button className="tab" data-active={tab==='today'}    onClick={()=>setTab('today')}>
           Today<span className="count">{todayOpen}</span>
         </button>
-        <button className="tab" data-active={tab === 'projects'} onClick={() => persistTab('projects')}>
-          Projects<span className="count">{projectsLen}</span>
+        <button className="tab" data-active={tab==='projects'} onClick={()=>setTab('projects')}>
+          Projects<span className="count">{projects.length}</span>
+        </button>
+        <button className="tab" data-active={tab==='oneoffs'}  onClick={()=>setTab('oneoffs')}>
+          One-offs<span className="count">{oneoffsOpen}</span>
+        </button>
+        <button className="tab" data-active={tab==='calendar'} onClick={()=>setTab('calendar')}>
+          Calendar
         </button>
       </div>
 
-      {/* Pane */}
       <div className="pane">
-        {tab === 'inbox' && (
-          <Inbox
-            entries={inbox}
-            setEntries={setInbox}
-            onFileToday={fileToday}
-            onFileProject={fileProject}
-          />
-        )}
-        {tab === 'today' && (
-          <Today items={today} setItems={setToday} />
-        )}
-        {tab === 'projects' && (
-          <Projects projects={projects} setProjects={setProjects} />
-        )}
+        {tab==='inbox'    && <Inbox    entries={inbox}    setEntries={setInbox}    onFileToday={fileToday} onFileOneoff={fileOneoff} onFileProject={fileProject}/>}
+        {tab==='today'    && <Today    items={today}      setItems={setToday}/>}
+        {tab==='projects' && <Projects projects={projects} setProjects={setProjects}/>}
+        {tab==='oneoffs'  && <OneOffs  items={oneoffs}    setItems={setOneoffs}/>}
+        {tab==='calendar' && <Calendar projects={projects}/>}
       </div>
 
-      {/* Footer */}
       <div className="footer">
-        <span>STICK IT · v1.0</span>
-        <span>{todayOpen + openSteps} OPEN · {inboxCount} CAPTURED</span>
+        <span>STICK IT · v1.1</span>
+        <span>{todayOpen+openSteps+oneoffsOpen} OPEN · {inboxCount} CAPTURED</span>
       </div>
     </div>
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script>
 </body>
 </html>
